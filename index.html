@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, [Her Name] • A Gift of Love & Grace</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF6F0',
+                        ivoryDark: '#F2EAE0',
+                        pine: '#1B3B2B',
+                        pineLight: '#28523E',
+                        cranberry: '#7C1D26',
+                        cranberryLight: '#9A2732',
+                        starGold: '#D4AF37',
+                        starGoldSoft: '#E6CA6B',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Candlelight & Holiday Styling */
+        body {
+            background-color: #FAF6F0;
+            color: #1B3B2B;
+            overflow-x: hidden;
+        }
+
+        /* Star Glow Animation */
+        @keyframes starPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.7)) drop-shadow(0 0 28px rgba(212, 175, 55, 0.4));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.95)) drop-shadow(0 0 42px rgba(212, 175, 55, 0.6));
+                transform: scale(1.04);
+            }
+        }
+        .star-glow {
+            animation: starPulse 4s ease-in-out infinite;
+        }
+
+        /* Gentle Ornament Swing */
+        @keyframes swing {
+            0%, 100% { transform: rotate(-1.5deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+        .ornament-card {
+            transform-origin: top center;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ornament-card:hover {
+            animation: swing 2.5s ease-in-out infinite;
+            transform: translateY(-4px);
+        }
+
+        /* Wax Seal Pulse */
+        @keyframes sealGlow {
+            0%, 100% { box-shadow: 0 6px 20px rgba(124, 29, 38, 0.4), 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 8px 25px rgba(124, 29, 38, 0.55), 0 0 0 10px rgba(212, 175, 55, 0); }
+        }
+        .wax-seal-btn {
+            animation: sealGlow 3s infinite;
+        }
+
+        /* Snow Canvas Fixed Overlay */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Letter Unfold Transition */
+        .letter-paper {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 1.1s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+        }
+        .letter-paper.open {
+            max-height: 2200px;
+            opacity: 1;
+        }
+
+        /* Placeholder Badge Highlight for easy spotting in Draft 1 */
+        .draft-placeholder {
+            background: rgba(212, 175, 55, 0.16);
+            border-bottom: 1px dashed #B59024;
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-starGold/30 selection:text-pine">
+
+    <!-- Falling Snow Canvas -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Sticky Top Navigation & Ambiance Controls -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-ivory/85 border-b border-starGold/25 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Couple Title -->
+            <a href="#hero" class="flex items-center gap-2 text-pine hover:text-cranberry transition-colors">
+                <svg class="w-5 h-5 text-starGold" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.2 8.8L22 11L14.2 13.2L12 21L9.8 13.2L2 11L9.8 8.8L12 1Z"/>
+                </svg>
+                <span class="font-serif font-bold text-lg sm:text-xl tracking-wide">
+                    Christmas 2026 • <span class="italic font-normal">For [Her Name]</span>
+                </span>
+            </a>
+
+            <!-- Quick Links (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-pine/85">
+                <a href="#faith" class="hover:text-cranberry transition-colors">Our Foundation</a>
+                <a href="#story" class="hover:text-cranberry transition-colors">Our Story</a>
+                <a href="#ornaments" class="hover:text-cranberry transition-colors">6 Ornaments</a>
+                <a href="#letter" class="hover:text-cranberry transition-colors">Christmas Letter</a>
+            </nav>
+
+            <!-- Snow & Music Box Toggles -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Snow Toggle -->
+                <button id="snowToggleBtn" type="button" 
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-pine/10 text-pine hover:bg-pine hover:text-ivory transition-all border border-pine/15 shadow-sm"
+                    aria-label="Toggle falling snow">
+                    <span id="snowIcon">❄️</span>
+                    <span id="snowStatusText">Snow: On</span>
+                </button>
+
+                <!-- Music Box Toggle -->
+                <button id="musicToggleBtn" type="button" 
+                    class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cranberry text-ivory hover:bg-cranberryLight transition-all shadow-sm border border-starGold/40"
+                    aria-label="Toggle Christmas music box">
+                    <span id="musicIcon">🔔</span>
+                    <span id="musicStatusText">Play Music Box</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         1. HERO SECTION
+    =========================================== -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-pine via-[#163124] to-pine text-ivory py-20 sm:py-28 px-4 sm:px-6">
+        <!-- Subtle Candlelight Radial Glows -->
+        <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-starGold/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-72 h-72 bg-cranberry/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-4xl mx-auto text-center z-10">
+            <!-- Glowing Star of Bethlehem SVG -->
+            <div class="flex justify-center mb-6">
+                <svg class="w-24 h-24 sm:w-28 sm:h-28 text-starGold star-glow" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer Diagonal Rays -->
+                    <path d="M60 22L64 56L98 60L64 64L60 98L56 64L22 60L56 56L60 22Z" fill="#E6CA6B" fill-opacity="0.45"/>
+                    <path d="M35 35L57 57M85 35L63 57M35 85L57 63M85 85L63 63" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Main Star of Bethlehem Cross Star -->
+                    <path d="M60 4L66.5 51.5L112 60L66.5 68.5L60 116L53.5 68.5L8 60L53.5 51.5L60 4Z" fill="url(#starGrad)"/>
+                    <!-- Center Warm Core -->
+                    <circle cx="60" cy="60" r="6" fill="#FFFDF9"/>
+                    <defs>
+                        <linearGradient id="starGrad" x1="60" y1="4" x2="60" y2="116" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFF6D6"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#B38B22"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <!-- Small Season Tag -->
+            <p class="uppercase tracking-[0.25em] text-starGoldSoft text-xs sm:text-sm font-medium mb-4">
+                Emmanuel • God With Us
+            </p>
+
+            <!-- Main Romantic Title -->
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold leading-tight mb-6 text-ivory">
+                Merry Christmas, <span class="text-starGold italic">[Her Name]</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="font-serif italic text-xl sm:text-2xl text-ivory/90 max-w-2xl mx-auto leading-relaxed mb-10">
+                “Celebrating Jesus, the greatest gift of all—and thanking God for the gift of you.”
+            </p>
+
+            <!-- Live Countdown Timer to Christmas Day (Dec 25, 2026) -->
+            <div class="max-w-xl mx-auto mb-10 bg-ivory/10 backdrop-blur-md border border-starGold/35 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <p id="countdownLabel" class="text-xs uppercase tracking-[0.2em] text-starGoldSoft mb-4 font-medium">
+                    Counting Down to Christmas Day • December 25, 2026
+                </p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+                    <div class="bg-pine/60 border border-starGold/25 rounded-xl py-3 px-2">
+                        <span id="cdDays" class="block font-serif text-3xl sm:text-4xl font-bold text-starGold">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/75">Days</span>
+                    </div>
+                    <div class="bg-pine/60 border border-starGold/25 rounded-xl py-3 px-2">
+                        <span id="cdHours" class="block font-serif text-3xl sm:text-4xl font-bold text-starGold">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/75">Hours</span>
+                    </div>
+                    <div class="bg-pine/60 border border-starGold/25 rounded-xl py-3 px-2">
+                        <span id="cdMins" class="block font-serif text-3xl sm:text-4xl font-bold text-starGold">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/75">Minutes</span>
+                    </div>
+                    <div class="bg-pine/60 border border-starGold/25 rounded-xl py-3 px-2">
+                        <span id="cdSecs" class="block font-serif text-3xl sm:text-4xl font-bold text-starGold">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/75">Seconds</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smooth Scroll CTA Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#faith" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-cranberry hover:bg-cranberryLight text-ivory font-medium text-base shadow-lg shadow-black/25 border border-starGold/50 transition-all hover:-translate-y-0.5">
+                    <span>Unwrap Your Christmas Note</span>
+                    <svg class="w-4 h-4 text-starGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Subtle Relationship Milestone Pill -->
+            <p class="mt-8 text-xs sm:text-sm text-ivory/70">
+                Walking together in grace since <span class="text-starGoldSoft underline decoration-dotted">[Our Anniversary Date]</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. 'A CORD OF THREE STRANDS' (FAITH & FOUNDATION)
+    =========================================== -->
+    <section id="faith" class="py-20 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <!-- Decorative Three-Strand Knot Motif -->
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-pine/10 border border-starGold/40 text-pine mb-4">
+                <svg class="w-7 h-7 text-starGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-3.5 4-3.5 8 0 12 3.5-4 3.5-8 0-12z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 8c3.5 1.5 8.5 1.5 12 0M6 16c3.5-1.5 8.5-1.5 12 0"/>
+                </svg>
+            </div>
+            <p class="uppercase tracking-[0.2em] text-cranberry text-xs font-semibold mb-2">
+                Christ at the Center
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-pine mb-4">
+                A Cord of Three Strands
+            </h2>
+            <p class="font-serif italic text-xl text-pine/85 mb-3">
+                Our love exists because God poured His love into our hearts first—and when three strands are woven together with Him, that bond stays strong.
+            </p>
+            <p class="text-xs uppercase tracking-widest text-pine/60">
+                Inspired by 1 John 4:19 &amp; Ecclesiastes 4:12
+            </p>
+        </div>
+
+        <!-- Interactive Scripture Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" role="tablist">
+            <button type="button" onclick="selectScriptureTab(0)" id="tabBtn-0"
+                class="scripture-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all border bg-pine text-ivory border-pine shadow-md">
+                ✨ God's Love
+            </button>
+            <button type="button" onclick="selectScriptureTab(1)" id="tabBtn-1"
+                class="scripture-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all border bg-ivoryDark text-pine border-starGold/30 hover:border-pine/40">
+                🌿 Our Foundation
+            </button>
+            <button type="button" onclick="selectScriptureTab(2)" id="tabBtn-2"
+                class="scripture-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all border bg-ivoryDark text-pine border-starGold/30 hover:border-pine/40">
+                🕯️ Christmas Joy
+            </button>
+            <button type="button" onclick="selectScriptureTab(3)" id="tabBtn-3"
+                class="scripture-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all border bg-ivoryDark text-pine border-starGold/30 hover:border-pine/40">
+                🙏 My Prayer for Us
+            </button>
+        </div>
+
+        <!-- Active Scripture Display Card -->
+        <div class="relative bg-white/80 backdrop-blur-sm border-2 border-starGold/40 rounded-3xl p-8 sm:p-12 shadow-xl overflow-hidden">
+            <!-- Corner Filigree Accent -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-starGold/10 rounded-bl-full pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-24 h-24 bg-pine/5 rounded-tr-full pointer-events-none"></div>
+
+            <div id="scriptureCardContent" class="relative z-10 transition-opacity duration-300">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. 'OUR STORY & ANSWERED PRAYERS' SCRAPBOOK TIMELINE
+    =========================================== -->
+    <section id="story" class="py-20 sm:py-24 bg-ivoryDark/70 border-y border-starGold/25 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="uppercase tracking-[0.2em] text-cranberry text-xs font-semibold mb-2">
+                    Every Season With You
+                </p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-pine mb-4">
+                    Our Story &amp; Answered Prayers
+                </h2>
+                <p class="text-pine/80 text-sm sm:text-base leading-relaxed">
+                    Looking back at how faithfully God wove our chapters together. 
+                    <span class="block mt-1 text-xs text-cranberry font-medium">
+                        (Draft Tip: Click “Preview Photo” on any Polaroid card below to test how your real photos look!)
+                    </span>
+                </p>
+            </div>
+
+            <!-- 4 Polaroid Milestone Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-ivory p-4 pb-6 rounded-2xl shadow-lg border border-starGold/30 flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 sm:-rotate-1">
+                    <div>
+                        <div class="relative aspect-[4/4] rounded-xl overflow-hidden bg-gradient-to-br from-pine via-pineLight to-[#0f2419] mb-4 group">
+                            <img id="previewImg-1" class="hidden w-full h-full object-cover" alt="Memory 1 preview">
+                            <div id="svgPlaceholder-1" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-ivory">
+                                <!-- Crossing Paths Starry SVG -->
+                                <svg class="w-16 h-16 text-starGold mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M10 52C24 46 34 30 54 14" stroke-linecap="round"/>
+                                    <path d="M14 14C28 28 38 42 54 52" stroke-linecap="round" stroke-dasharray="3 3"/>
+                                    <circle cx="33" cy="33" r="6" fill="#D4AF37" fill-opacity="0.35"/>
+                                    <path d="M33 21L35 31L45 33L35 35L33 45L31 35L21 33L31 31L33 21Z" fill="#D4AF37" stroke="none"/>
+                                </svg>
+                                <span class="font-serif italic text-sm text-ivory/85">God’s Perfect Timing</span>
+                            </div>
+                            <!-- Optional Click-to-Preview Photo Button -->
+                            <label class="absolute bottom-2.5 right-2.5 cursor-pointer bg-ivory/90 hover:bg-ivory text-pine text-xs font-medium px-3 py-1.5 rounded-full shadow-md flex items-center gap-1 transition">
+                                <span>📷 Preview Photo</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handlePolaroidUpload(event, 1)">
+                            </label>
+                        </div>
+                        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cranberry mb-1">
+                            <span class="draft-placeholder">[Date / Place Placeholder]</span>
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-pine mb-2">
+                            The Day God Crossed Our Paths
+                        </h3>
+                        <p class="text-sm text-pine/80 leading-relaxed">
+                            I didn’t know it right away, but meeting you was one of the sweetest prayers God would ever answer in my life.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-ivory p-4 pb-6 rounded-2xl shadow-lg border border-starGold/30 flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 sm:rotate-1">
+                    <div>
+                        <div class="relative aspect-[4/4] rounded-xl overflow-hidden bg-gradient-to-br from-cranberry via-[#5e151c] to-pine mb-4 group">
+                            <img id="previewImg-2" class="hidden w-full h-full object-cover" alt="Memory 2 preview">
+                            <div id="svgPlaceholder-2" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-ivory">
+                                <!-- Cozy Warm Cups / Candle SVG -->
+                                <svg class="w-16 h-16 text-starGoldSoft mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M16 28h22v14a11 11 0 01-22 0V28z"/>
+                                    <path d="M38 31h4a5 5 0 010 10h-4"/>
+                                    <path d="M23 22c0-3 3-4 3-7M31 22c0-3 3-4 3-7" stroke-linecap="round"/>
+                                    <path d="M46 16l1.5 4.5L52 22l-4.5 1.5L46 28l-1.5-4.5L40 22l4.5-1.5L46 16z" fill="#D4AF37" stroke="none"/>
+                                </svg>
+                                <span class="font-serif italic text-sm text-ivory/85">Where It All Began</span>
+                            </div>
+                            <label class="absolute bottom-2.5 right-2.5 cursor-pointer bg-ivory/90 hover:bg-ivory text-pine text-xs font-medium px-3 py-1.5 rounded-full shadow-md flex items-center gap-1 transition">
+                                <span>📷 Preview Photo</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handlePolaroidUpload(event, 2)">
+                            </label>
+                        </div>
+                        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cranberry mb-1">
+                            <span class="draft-placeholder">[First Date Location / Date]</span>
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-pine mb-2">
+                            Our First Date
+                        </h3>
+                        <p class="text-sm text-pine/80 leading-relaxed">
+                            <span class="draft-placeholder">[Memory Placeholder: e.g., Talking for hours over coffee and realizing how easy and peaceful it felt to be around you.]</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-ivory p-4 pb-6 rounded-2xl shadow-lg border border-starGold/30 flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 sm:-rotate-1">
+                    <div>
+                        <div class="relative aspect-[4/4] rounded-xl overflow-hidden bg-gradient-to-br from-[#2C4A3B] via-pine to-[#12261C] mb-4 group">
+                            <img id="previewImg-3" class="hidden w-full h-full object-cover" alt="Memory 3 preview">
+                            <div id="svgPlaceholder-3" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-ivory">
+                                <!-- Pine Trees & Heart Star SVG -->
+                                <svg class="w-16 h-16 text-starGold mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M22 18L10 38h24L22 18z"/>
+                                    <path d="M22 30L8 50h28L22 30z"/>
+                                    <path d="M44 24L34 42h20L44 24z"/>
+                                    <path d="M44 34L32 50h24L44 34z"/>
+                                    <circle cx="33" cy="12" r="3" fill="#D4AF37"/>
+                                </svg>
+                                <span class="font-serif italic text-sm text-ivory/85">Joy in Every Detail</span>
+                            </div>
+                            <label class="absolute bottom-2.5 right-2.5 cursor-pointer bg-ivory/90 hover:bg-ivory text-pine text-xs font-medium px-3 py-1.5 rounded-full shadow-md flex items-center gap-1 transition">
+                                <span>📷 Preview Photo</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handlePolaroidUpload(event, 3)">
+                            </label>
+                        </div>
+                        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cranberry mb-1">
+                            Cherished Memory
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-pine mb-2">
+                            A Favorite Moment Together
+                        </h3>
+                        <p class="text-sm text-pine/80 leading-relaxed">
+                            <span class="draft-placeholder">[Memory Placeholder: Share a favorite trip, worship night, laugh, or quiet afternoon you treasure together.]</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-ivory p-4 pb-6 rounded-2xl shadow-lg border-2 border-starGold/60 flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 sm:rotate-1">
+                    <div>
+                        <div class="relative aspect-[4/4] rounded-xl overflow-hidden bg-gradient-to-br from-[#8A6B1C] via-cranberry to-pine mb-4 group">
+                            <img id="previewImg-4" class="hidden w-full h-full object-cover" alt="Memory 4 preview">
+                            <div id="svgPlaceholder-4" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-ivory">
+                                <!-- Nativity Star & Wreath SVG -->
+                                <svg class="w-16 h-16 text-ivory mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <circle cx="32" cy="34" r="16" stroke="#E6CA6B" stroke-dasharray="4 3"/>
+                                    <path d="M32 8L34.5 18.5L45 21L34.5 23.5L32 34L29.5 23.5L19 21L29.5 18.5L32 8Z" fill="#FFF6D6" stroke="none"/>
+                                </svg>
+                                <span class="font-serif italic text-sm text-ivory/95">Celebrating Emmanuel</span>
+                            </div>
+                            <label class="absolute bottom-2.5 right-2.5 cursor-pointer bg-ivory/90 hover:bg-ivory text-pine text-xs font-medium px-3 py-1.5 rounded-full shadow-md flex items-center gap-1 transition">
+                                <span>📷 Preview Photo</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handlePolaroidUpload(event, 4)">
+                            </label>
+                        </div>
+                        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-starGold bg-pine px-2.5 py-0.5 rounded-full mb-1">
+                            December 2026
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-pine mb-2">
+                            Our Christmas Together
+                        </h3>
+                        <p class="text-sm text-pine/80 leading-relaxed">
+                            Pausing in wonder at our Savior’s birth, grateful to hold your hand this Christmas and excited for all God has ahead for us.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. '6 ORNAMENTS OF GRATITUDE & SURPRISE'
+    =========================================== -->
+    <section id="ornaments" class="py-20 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <p class="uppercase tracking-[0.2em] text-cranberry text-xs font-semibold mb-2">
+                Tap Each Ornament to Unwrap
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-pine mb-4">
+                6 Ornaments of Gratitude &amp; Surprise
+            </h2>
+            <p class="text-pine/80 text-sm sm:text-base">
+                I hung six little notes on our Christmas tree for you—five things I thank God for when I look at you, and one special Christmas surprise at the end.
+            </p>
+        </div>
+
+        <!-- Grid of 6 Hanging Ornament Cards -->
+        <div id="ornamentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Populated cleanly via JS -->
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. 'A CHRISTMAS LETTER & PRAYER FOR YOU'
+    =========================================== -->
+    <section id="letter" class="py-20 sm:py-28 px-4 sm:px-6 bg-gradient-to-b from-pine via-[#152E22] to-pine text-ivory relative overflow-hidden">
+        <!-- Warm Ambient Candlelight -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-starGold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto relative z-10">
+            <div class="text-center mb-10">
+                <p class="uppercase tracking-[0.25em] text-starGoldSoft text-xs font-semibold mb-2">
+                    From My Heart to Yours
+                </p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory mb-3">
+                    A Christmas Letter &amp; Prayer For You
+                </h2>
+                <p class="text-ivory/80 text-sm sm:text-base">
+                    Sealed with love and a prayer for you this Christmas season.
+                </p>
+            </div>
+
+            <!-- Interactive Wax-Sealed Envelope Container -->
+            <div class="bg-ivory text-pine rounded-3xl shadow-2xl border-2 border-starGold/60 overflow-hidden">
+                
+                <!-- Envelope Top Flap Header -->
+                <div class="bg-ivoryDark border-b border-starGold/35 p-8 sm:p-10 text-center relative">
+                    <p class="font-serif italic text-xl sm:text-2xl text-pine mb-6">
+                        For <span class="font-semibold text-cranberry">[Her Name]</span> — Click the Wax Seal to Open
+                    </p>
+
+                    <!-- Wax Seal Button -->
+                    <button id="waxSealBtn" type="button" onclick="toggleLetter()"
+                        class="wax-seal-btn mx-auto w-24 h-24 rounded-full bg-gradient-to-br from-cranberryLight via-cranberry to-[#521017] text-starGold border-4 border-[#9E2B36] flex flex-col items-center justify-center transition-transform duration-300 hover:scale-105 focus:outline-none">
+                        <svg class="w-9 h-9 text-starGold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z"/>
+                        </svg>
+                        <span id="sealActionLabel" class="text-[10px] uppercase tracking-widest text-ivory font-semibold mt-0.5">Open</span>
+                    </button>
+                </div>
+
+                <!-- Unfolding Letter Content -->
+                <div id="letterContent" class="letter-paper">
+                    <div class="p-8 sm:p-12 md:p-14 space-y-6 leading-relaxed text-pine/90 text-base sm:text-lg bg-[radial-gradient(#e5dec9_1px,transparent_1px)] [background-size:24px_24px]">
+                        <div class="flex justify-between items-center border-b border-starGold/30 pb-4 text-sm text-pine/65 font-serif italic">
+                            <span>Christmas 2026</span>
+                            <span>“Glory to God in the highest” • Luke 2:14</span>
+                        </div>
+
+                        <p class="font-serif text-2xl font-semibold text-pine">
+                            My dearest <span class="draft-placeholder">[Her Name]</span>,
+                        </p>
+
+                        <p>
+                            Merry Christmas, my love! As the lights glow warm and we pause to celebrate the birth of our Savior Jesus, my heart keeps overflowing with gratitude. When we remember Bethlehem, we are reminded of just how deeply, personally, and faithfully God loves us—sending His Son into the world to bring us light, hope, and grace.
+                        </p>
+
+                        <p>
+                            This year, one of the clearest ways I have experienced God’s kindness is through getting to love and walk alongside you. Thank you for your gentle spirit, for <span class="draft-placeholder">[mention 1–2 personal qualities you love about her, e.g., your contagious laugh and the way you point me back to Jesus]</span>, and for making ordinary days feel so full of warmth.
+                        </p>
+
+                        <p>
+                            I don’t take a single moment with you for granted. Whether we are celebrating big milestones, praying together through busy weeks, or sharing quiet conversations, you are such a precious blessing in my life.
+                        </p>
+
+                        <!-- Dedicated Short Prayer Box -->
+                        <div class="my-8 bg-ivoryDark/90 border-l-4 border-starGold rounded-r-2xl p-6 sm:p-8 shadow-inner">
+                            <p class="uppercase tracking-[0.2em] text-cranberry text-xs font-semibold mb-2">
+                                My Christmas Prayer For Us
+                            </p>
+                            <p class="font-serif italic text-lg sm:text-xl text-pine leading-relaxed">
+                                “Lord Jesus, thank You for humbling Yourself in a manger to become our Savior, our Peace, and our greatest Gift. Thank You from the bottom of my heart for <span class="draft-placeholder">[Her Name]</span>. Bless her richly this Christmas—guard her peace, fill her mornings with joy, and remind her daily how cherished she is by You. Help our relationship always reflect Your patience, kindness, and grace, keeping You at the very center of everything we build together. In Your precious name, Amen.”
+                            </p>
+                        </div>
+
+                        <p>
+                            I cannot wait to make so many more memories with you in the season ahead. Merry Christmas, sweetheart!
+                        </p>
+
+                        <div class="pt-4">
+                            <p class="font-serif italic text-xl text-pine">
+                                With all my love in Christ,
+                            </p>
+                            <p class="font-serif text-3xl font-bold text-cranberry mt-1">
+                                <span class="draft-placeholder">[Your Name]</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. FOOTER
+    =========================================== -->
+    <footer class="bg-[#11261B] text-ivory/80 py-10 px-4 text-center border-t border-starGold/25">
+        <div class="max-w-4xl mx-auto flex flex-col items-center gap-3">
+            <svg class="w-6 h-6 text-starGold" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L14.2 8.8L22 11L14.2 13.2L12 21L9.8 13.2L2 11L9.8 8.8L12 1Z"/>
+            </svg>
+            <p class="font-serif text-lg sm:text-xl tracking-wide text-ivory">
+                Jesus is the Reason for the Season • Made with love for <span class="text-starGold italic">[Her Name]</span> • Christmas 2026
+            </p>
+            <p class="text-xs text-ivory/50">
+                Soli Deo Gloria — Thanks be to God for His indescribable gift (2 Corinthians 9:15)
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         ORNAMENT REVEAL MODAL
+    =========================================== -->
+    <div id="ornamentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pine/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg bg-ivory border-2 border-starGold rounded-3xl p-7 sm:p-10 shadow-2xl transform transition-all">
+            <!-- Close Button -->
+            <button type="button" onclick="closeOrnamentModal()" 
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pine/10 hover:bg-cranberry hover:text-ivory text-pine flex items-center justify-center transition-colors"
+                aria-label="Close modal">
+                ✕
+            </button>
+
+            <div class="text-center">
+                <div id="modalBadge" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-cranberry text-starGold text-2xl mb-4 shadow-md">
+                    🎄
+                </div>
+                <p id="modalSubtitle" class="uppercase tracking-[0.2em] text-xs font-semibold text-cranberry mb-1">
+                    Ornament #1
+                </p>
+                <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-pine mb-4">
+                    Title
+                </h3>
+                <div id="modalBody" class="text-pine/85 text-base leading-relaxed mb-6 bg-ivoryDark/80 p-5 rounded-2xl border border-starGold/30">
+                    Message
+                </div>
+                <p id="modalVerse" class="font-serif italic text-sm text-pine/70 mb-6"></p>
+
+                <button type="button" onclick="closeOrnamentModal()"
+                    class="px-7 py-2.5 rounded-full bg-pine text-ivory hover:bg-pineLight text-sm font-medium transition shadow">
+                    Keep Exploring ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         INTERACTIVE SCRIPTS (Countdown, Tabs, Ornaments, Snow, Web Audio Music Box)
+    =========================================== -->
+    <script>
+        /* --------------------------------------------------
+           1. LIVE COUNTDOWN TO CHRISTMAS DAY (DEC 25, 2026)
+        -------------------------------------------------- */
+        function updateCountdown() {
+            const now = new Date();
+            // Target Christmas Day Dec 25, 2026 local time
+            let targetYear = 2026;
+            let christmasDate = new Date(targetYear, 11, 25, 0, 0, 0);
+
+            // If past Dec 26, roll gently to next Christmas
+            if (now > new Date(targetYear, 11, 26, 0, 0, 0)) {
+                christmasDate = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
+            }
+
+            const diff = christmasDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdownLabel').textContent = "✨ Merry Christmas! Rejoice, Our Savior Is Born! ✨";
+                document.getElementById('cdDays').textContent = "00";
+                document.getElementById('cdHours').textContent = "00";
+                document.getElementById('cdMins').textContent = "00";
+                document.getElementById('cdSecs').textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+            document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        /* --------------------------------------------------
+           2. SCRIPTURE TABS ('A CORD OF THREE STRANDS')
+        -------------------------------------------------- */
+        const scriptureTabsData = [
+            {
+                tag: "God's Love • 1 Corinthians 13:4–7",
+                paraphrase: "Biblical love is patient and kind; it celebrates truth, stays steady without envy or pride, and faithfully protects, trusts, hopes, and endures through every season.",
+                reflection: "Loving you has shown me every day that true love isn't just a fleeting feeling—it's choosing patience, gentleness, and grace the way Jesus models for us. Thank you for loving me with such a kind and steady heart, <span class='draft-placeholder'>[Her Name]</span>."
+            },
+            {
+                tag: "Our Foundation • Ecclesiastes 4:9–12",
+                paraphrase: "Walking side by side is far richer than walking alone—when one stumbles, the other lifts them up, and a relationship braided together with God as the third strand holds strong.",
+                reflection: "Life is infinitely sweeter walking beside you. My greatest joy is knowing it's not just the two of us figuring life out on our own—Jesus is woven right into the center of our relationship, holding us together."
+            },
+            {
+                tag: "Christmas Joy • Isaiah 9:6",
+                paraphrase: "God fulfilled His promise through the birth of a Savior—our Wonderful Counselor, Mighty God, Everlasting Father, and Prince of Peace.",
+                reflection: "Amidst all the cozy lights, songs, and gifts of December, I love pausing with you to marvel at the manger. Because Jesus is our Prince of Peace, our hearts have an anchor of joy in every season."
+            },
+            {
+                tag: "My Prayer for Us • Philippians 1:3",
+                paraphrase: "Paul writes in Philippians 1:3 about overflowing with gratitude to God every single time someone dear comes to mind.",
+                reflection: "Truly, every time you cross my mind, my heart whispers a quiet 'thank You' to God. I pray we keep encouraging each other's faith, laughing deeply, and growing closer to Christ together in this coming year."
+            }
+        ];
+
+        function selectScriptureTab(index) {
+            const buttons = document.querySelectorAll('.scripture-tab');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = "scripture-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all border bg-pine text-ivory border-pine shadow-md";
+                } else {
+                    btn.className = "scripture-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all border bg-ivoryDark text-pine border-starGold/30 hover:border-pine/40";
+                }
+            });
+
+            const container = document.getElementById('scriptureCardContent');
+            const item = scriptureTabsData[index];
+            container.style.opacity = '0';
+            
+            setTimeout(() => {
+                container.innerHTML = `
+                    <p class="uppercase tracking-[0.2em] text-xs font-semibold text-cranberry mb-3">${item.tag}</p>
+                    <blockquote class="font-serif italic text-2xl sm:text-3xl text-pine leading-relaxed mb-6">
+                        “${item.paraphrase}”
+                    </blockquote>
+                    <div class="h-px w-20 bg-starGold/60 mb-6"></div>
+                    <p class="text-pine/85 text-base sm:text-lg leading-relaxed">
+                        ${item.reflection}
+                    </p>
+                `;
+                container.style.opacity = '1';
+            }, 160);
+        }
+        selectScriptureTab(0);
+
+        /* --------------------------------------------------
+           3. POLAROID PHOTO PREVIEW INPUT
+        -------------------------------------------------- */
+        function handlePolaroidUpload(event, cardNumber) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById(`previewImg-${cardNumber}`);
+                const svgEl = document.getElementById(`svgPlaceholder-${cardNumber}`);
+                imgEl.src = e.target.result;
+                imgEl.classList.remove('hidden');
+                svgEl.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* --------------------------------------------------
+           4. '6 ORNAMENTS OF GRATITUDE & SURPRISE'
+        -------------------------------------------------- */
+        const ornamentsData = [
+            {
+                num: 1,
+                icon: "❤️",
+                title: "What I Adore About Your Heart",
+                message: "<span class='draft-placeholder'>[Personalize: e.g., I adore how deeply compassionate and thoughtful you are. You notice the people around you and make everyone—especially me—feel genuinely cared for.]</span>",
+                verse: "Inspired by Proverbs 31:26 — Speaking with wisdom and faithful kindness",
+                isGold: false
+            },
+            {
+                num: 2,
+                icon: "✨",
+                title: "How You Inspire My Faith",
+                message: "<span class='draft-placeholder'>[Personalize: e.g., Watching your love for Jesus, your heart in worship, and your trust in God encourages me to seek Him more closely every single day.]</span>",
+                verse: "Inspired by Hebrews 10:24 — Encouraging one another toward love and good deeds",
+                isGold: false
+            },
+            {
+                num: 3,
+                icon: "☕",
+                title: "My Favorite Little Thing You Do",
+                message: "<span class='draft-placeholder'>[Personalize: e.g., The way your eyes light up when you're excited about good food, cozy Christmas music, or sharing a funny story from your day!]</span>",
+                verse: "Inspired by Song of Solomon 4:7 — Cherishing the beauty of my love",
+                isGold: false
+            },
+            {
+                num: 4,
+                icon: "🕊️",
+                title: "A Moment I Thank God For",
+                message: "<span class='draft-placeholder'>[Personalize: e.g., That quiet evening we prayed together and talked about our hopes—I remember feeling such deep peace knowing God brought you into my life.]</span>",
+                verse: "Inspired by James 1:17 — Every good and perfect gift comes from the Father above",
+                isGold: false
+            },
+            {
+                num: 5,
+                icon: "🌿",
+                title: "My Prayer For Your New Year",
+                message: "I pray 2027 brings supernatural peace over your plans, strength for every goal on your heart, and fresh reminders every morning of how deeply God delights in you.",
+                verse: "Inspired by Numbers 6:24–26 — May the Lord bless you, keep you, and give you peace",
+                isGold: false
+            },
+            {
+                num: 6,
+                icon: "🎁",
+                title: "Special Christmas Gift Reveal",
+                message: "<strong class='block text-cranberry font-serif text-xl mb-2'>🎄 Christmas Surprise Voucher / Clue!</strong><span class='draft-placeholder'>[Customize Your Gift Clue or Date Voucher Here! e.g., “Pack a cozy sweater—this Saturday at 5:00 PM I’m taking you to a candlelight Christmas dinner, plus look inside my coat pocket right now for a little box with your name on it!”]</span>",
+                verse: "Merry Christmas, my love — Signed, [Your Name]",
+                isGold: true
+            }
+        ];
+
+        const openedOrnaments = new Set();
+
+        function renderOrnaments() {
+            const grid = document.getElementById('ornamentsGrid');
+            grid.innerHTML = ornamentsData.map((item, idx) => {
+                const isOpened = openedOrnaments.has(idx);
+                const cardStyle = item.isGold
+                    ? "bg-gradient-to-br from-[#FFF9E6] via-[#F7E7B4] to-[#E8C967] border-2 border-starGold text-pine shadow-xl"
+                    : "bg-ivory border border-starGold/40 text-pine shadow-md hover:border-cranberry/50";
+
+                const capColor = item.isGold ? "bg-pine text-starGold" : "bg-cranberry text-ivory";
+
+                return `
+                    <div class="flex flex-col items-center">
+                        <!-- Hanging String & Brass Cap -->
+                        <div class="w-0.5 h-6 bg-starGold/70"></div>
+                        <div class="w-8 h-3 rounded-t-md bg-starGold shadow-sm"></div>
+                        
+                        <!-- Clickable Ornament Card -->
+                        <button type="button" onclick="openOrnamentModal(${idx})"
+                            class="ornament-card w-full text-center rounded-3xl p-7 relative transition-all cursor-pointer ${cardStyle}">
+                            
+                            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full ${capColor} text-xl mb-4 shadow">
+                                ${item.icon}
+                            </span>
+
+                            <p class="uppercase tracking-[0.18em] text-[11px] font-semibold ${item.isGold ? 'text-cranberry' : 'text-pine/60'} mb-1">
+                                ${item.isGold ? '★ Golden Ornament #6 ★' : `Ornament #${item.num}`}
+                            </p>
+
+                            <h3 class="font-serif text-2xl font-bold text-pine mb-3">
+                                ${item.title}
+                            </h3>
+
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full ${
+                                isOpened 
+                                    ? 'bg-pine/15 text-pine' 
+                                    : (item.isGold ? 'bg-cranberry text-ivory' : 'bg-pine text-ivory')
+                            }">
+                                ${isOpened ? '✓ Opened (Tap to Read Again)' : 'Tap to Unwrap ✨'}
+                            </span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openOrnamentModal(index) {
+            const item = ornamentsData[index];
+            openedOrnaments.add(index);
+            renderOrnaments();
+
+            document.getElementById('modalBadge').textContent = item.icon;
+            document.getElementById('modalBadge').className = item.isGold
+                ? "inline-flex items-center justify-center w-16 h-16 rounded-full bg-starGold text-pine text-3xl mb-4 shadow-lg"
+                : "inline-flex items-center justify-center w-16 h-16 rounded-full bg-cranberry text-ivory text-3xl mb-4 shadow-lg";
+
+            document.getElementById('modalSubtitle').textContent = item.isGold
+                ? "★ Special Christmas Gift Reveal ★"
+                : `Ornament #${item.num} of 6`;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalBody').innerHTML = item.message;
+            document.getElementById('modalVerse').textContent = item.verse;
+
+            const modal = document.getElementById('ornamentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrnamentModal() {
+            const modal = document.getElementById('ornamentModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById('ornamentModal').addEventListener('click', function(e) {
+            if (e.target === this) closeOrnamentModal();
+        });
+
+        renderOrnaments();
+
+        /* --------------------------------------------------
+           5. WAX-SEALED CHRISTMAS LETTER TOGGLE
+        -------------------------------------------------- */
+        let letterOpen = false;
+        function toggleLetter() {
+            letterOpen = !letterOpen;
+            const content = document.getElementById('letterContent');
+            const label = document.getElementById('sealActionLabel');
+            
+            if (letterOpen) {
+                content.classList.add('open');
+                label.textContent = "Fold";
+            } else {
+                content.classList.remove('open');
+                label.textContent = "Open";
+            }
+        }
+
+        /* --------------------------------------------------
+           6. GENTLE FALLING SNOW CANVAS WITH PAUSE/PLAY TOGGLE
+        -------------------------------------------------- */
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let snowActive = true;
+        let snowflakes = [];
+
+        function resizeSnowCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeSnowCanvas);
+        resizeSnowCanvas();
+
+        function initSnowflakes() {
+            const count = Math.min(75, Math.floor(window.innerWidth / 18));
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.6 + 1,
+                    speedY: Math.random() * 0.65 + 0.3,
+                    drift: Math.random() * 0.5 - 0.25,
+                    opacity: Math.random() * 0.55 + 0.25
+                });
+            }
+        }
+        initSnowflakes();
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (snowActive) {
+                for (let f of snowflakes) {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    // Soft warm-white & golden snow specks visible on both pine and ivory
+                    ctx.fillStyle = `rgba(225, 210, 175, ${f.opacity})`;
+                    ctx.fill();
+
+                    f.y += f.speedY;
+                    f.x += f.drift + Math.sin(f.y * 0.015) * 0.25;
+
+                    if (f.y > canvas.height) {
+                        f.y = -5;
+                        f.x = Math.random() * canvas.width;
+                    }
+                    if (f.x > canvas.width) f.x = 0;
+                    if (f.x < 0) f.x = canvas.width;
+                }
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        document.getElementById('snowToggleBtn').addEventListener('click', () => {
+            snowActive = !snowActive;
+            document.getElementById('snowStatusText').textContent = snowActive ? 'Snow: On' : 'Snow: Paused';
+            document.getElementById('snowIcon').textContent = snowActive ? '❄️' : '⏸️';
+        });
+
+        /* --------------------------------------------------
+           7. WEB AUDIO API MUSIC BOX ('SILENT NIGHT' BELL/HARP)
+        -------------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let noteTimeoutId = null;
+        let currentNoteIndex = 0;
+
+        // Gentle instrumental arrangement of 'Silent Night' (Public Domain melody by Franz Xaver Gruber, 1818)
+        // Frequencies in Hz (Key of C Major, warm music-box register) + beat durations
+        const silentNightNotes = [
+            // "Si-lent night, ho-ly night"
+            { f: 392.00, h: 261.63, d: 1.5 }, { f: 440.00, h: 0, d: 0.5 }, { f: 392.00, h: 329.63, d: 1.0 }, { f: 329.63, h: 261.63, d: 2.5 },
+            { f: 392.00, h: 261.63, d: 1.5 }, { f: 440.00, h: 0, d: 0.5 }, { f: 392.00, h: 329.63, d: 1.0 }, { f: 329.63, h: 261.63, d: 2.5 },
+            // "All is calm, all is bright"
+            { f: 587.33, h: 293.66, d: 2.0 }, { f: 587.33, h: 392.00, d: 1.0 }, { f: 493.88, h: 293.66, d: 2.5 },
+            { f: 523.25, h: 261.63, d: 2.0 }, { f: 523.25, h: 329.63, d: 1.0 }, { f: 392.00, h: 261.63, d: 2.5 },
+            // "Round yon Vir-gin, Mo-ther and Child"
+            { f: 440.00, h: 261.63, d: 2.0 }, { f: 440.00, h: 349.23, d: 1.0 }, { f: 523.25, h: 349.23, d: 1.5 }, { f: 493.88, h: 0, d: 0.5 }, { f: 440.00, h: 261.63, d: 1.0 },
+            { f: 392.00, h: 261.63, d: 1.5 }, { f: 440.00, h: 0, d: 0.5 }, { f: 392.00, h: 329.63, d: 1.0 }, { f: 329.63, h: 261.63, d: 2.5 },
+            // "Ho-ly In-fant so ten-der and mild"
+            { f: 440.00, h: 261.63, d: 2.0 }, { f: 440.00, h: 349.23, d: 1.0 }, { f: 523.25, h: 349.23, d: 1.5 }, { f: 493.88, h: 0, d: 0.5 }, { f: 440.00, h: 261.63, d: 1.0 },
+            { f: 392.00, h: 261.63, d: 1.5 }, { f: 440.00, h: 0, d: 0.5 }, { f: 392.00, h: 329.63, d: 1.0 }, { f: 329.63, h: 261.63, d: 2.5 },
+            // "Sleep in hea-ven-ly peace"
+            { f: 587.33, h: 293.66, d: 2.0 }, { f: 587.33, h: 392.00, d: 1.0 }, { f: 659.25, h: 392.00, d: 1.5 }, { f: 587.33, h: 0, d: 0.5 }, { f: 493.88, h: 293.66, d: 1.0 },
+            { f: 523.25, h: 261.63, d: 2.5 }, { f: 659.25, h: 329.63, d: 2.5 },
+            // "Sleep in hea-ven-ly peace"
+            { f: 523.25, h: 329.63, d: 1.0 }, { f: 392.00, h: 261.63, d: 1.0 }, { f: 329.63, h: 196.00, d: 1.0 },
+            { f: 392.00, h: 246.94, d: 1.5 }, { f: 349.23, h: 0, d: 0.5 }, { f: 293.66, h: 196.00, d: 1.0 },
+            { f: 261.63, h: 130.81, d: 4.0 }
+        ];
+
+        function playBellTone(freq, durationSec, volume = 0.08) {
+            if (!audioCtx || !freq) return;
+            const now = audioCtx.currentTime;
+
+            // Warm fundamental sine + gentle bell overtone
+            const oscMain = audioCtx.createOscillator();
+            const oscHarmonic = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscMain.type = 'sine';
+            oscMain.frequency.setValueAtTime(freq, now);
+
+            oscHarmonic.type = 'triangle';
+            oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+            const harmonicGain = audioCtx.createGain();
+            harmonicGain.gain.setValueAtTime(0.18, now);
+
+            gainNode.gain.setValueAtTime(0.0001, now);
+            gainNode.gain.linearRampToValueAtTime(volume, now + 0.03);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 1.35);
+
+            oscMain.connect(gainNode);
+            oscHarmonic.connect(harmonicGain);
+            harmonicGain.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            oscMain.start(now);
+            oscHarmonic.start(now);
+            oscMain.stop(now + durationSec * 1.4);
+            oscHarmonic.stop(now + durationSec * 1.4);
+        }
+
+        function scheduleNextMusicNote() {
+            if (!isMusicPlaying) return;
+
+            const beatMs = 540; // Gentle lullaby tempo
+            const note = silentNightNotes[currentNoteIndex];
+
+            playBellTone(note.f, (note.d * beatMs) / 1000, 0.075);
+            if (note.h > 0) {
+                playBellTone(note.h, (note.d * beatMs) / 1000, 0.035);
+            }
+
+            currentNoteIndex = (currentNoteIndex + 1) % silentNightNotes.length;
+            noteTimeoutId = setTimeout(scheduleNextMusicNote, note.d * beatMs);
+        }
+
+        document.getElementById('musicToggleBtn').addEventListener('click', () => {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isMusicPlaying = !isMusicPlaying;
+            const statusText = document.getElementById('musicStatusText');
+            const musicIcon = document.getElementById('musicIcon');
+
+            if (isMusicPlaying) {
+                statusText.textContent = "Pause Music Box";
+                musicIcon.textContent = "🎶";
+                scheduleNextMusicNote();
+            } else {
+                statusText.textContent = "Play Music Box";
+                musicIcon.textContent = "🔔";
+                if (noteTimeoutId) clearTimeout(noteTimeoutId);
+            }
+        });
+    </script>
+</body>
+</html>
