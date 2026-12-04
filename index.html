@@ -708,92 +708,398 @@
       line-height: 1.5;
     }
 
-    /* 5. Six Clickable Ornaments */
-    .ornaments-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 1.75rem 1.25rem;
-      text-align: center;
-    }
-
-    .ornament-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 1.5rem 1rem 1.25rem;
-      cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    /* 5. Zoomed-In Christmas Tree & Photorealistic 3D Metallic Ornaments */
+    .zoomed-tree-viewport {
       position: relative;
+      border-radius: 28px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background:
+        radial-gradient(circle at 22% 26%, rgba(255, 198, 92, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 78% 34%, rgba(255, 176, 76, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 52% 74%, rgba(255, 210, 115, 0.12) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 45%, #123121 0%, #091c12 58%, #040d08 100%);
+      box-shadow:
+        inset 0 0 85px rgba(0, 0, 0, 0.82),
+        0 26px 60px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      padding: 1.2rem 1.5rem 2.8rem;
+      user-select: none;
     }
 
-    .ornament-item:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold-bright);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    /* Deep Out-of-Focus Evergreen Canopy & Warm Bokeh Fairy Lights */
+    .tree-depth-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
 
-    .ornament-ball {
-      width: 74px;
-      height: 74px;
+    .tree-depth-svg {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    .bokeh-orb {
+      position: absolute;
       border-radius: 50%;
-      margin: 0.6rem auto 0.9rem;
+      pointer-events: none;
+      filter: blur(var(--blur, 10px));
+      opacity: var(--op, 0.45);
+      background: radial-gradient(circle, var(--bokeh-col, #ffdf8e) 0%, rgba(255, 180, 70, 0.25) 55%, transparent 75%);
+      animation: bokehPulse var(--bdur, 4.5s) ease-in-out infinite alternate;
+      animation-delay: var(--bdelay, 0s);
+    }
+
+    @keyframes bokehPulse {
+      0%   { opacity: calc(var(--op, 0.45) * 0.6); transform: scale(0.92); }
+      100% { opacity: var(--op, 0.45); transform: scale(1.1); }
+    }
+
+    /* Two Sweeping Pine Bough Rows Holding the 6 Hanging Ornaments */
+    .zoomed-boughs-grid {
       position: relative;
-      box-shadow: inset -10px -12px 22px rgba(0, 0, 0, 0.45),
-                  inset 8px 8px 16px rgba(255, 255, 255, 0.25),
-                  0 8px 18px rgba(0, 0, 0, 0.4);
-      transition: transform 0.35s ease;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.4rem 1.25rem;
+      align-items: start;
     }
 
-    .ornament-item:hover .ornament-ball {
-      transform: rotate(7deg) scale(1.05);
+    .hanging-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 22px;
+      perspective: 800px;
     }
 
-    /* Ornament Cap & String */
-    .ornament-ball::before {
-      content: '';
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 18px;
-      height: 11px;
-      background: linear-gradient(90deg, #b38728, #fbf5b7, #aa771c);
-      border-radius: 3px 3px 0 0;
+    /* Foreground Zoomed-In Pine Branch Segment Where Each Hook Attaches */
+    .local-pine-bough {
+      position: relative;
+      width: 108%;
+      max-width: 340px;
+      height: 76px;
+      margin-bottom: -30px;
+      z-index: 4;
+      pointer-events: none;
+      transform-origin: 15% 50%;
+      will-change: transform;
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.68));
     }
 
-    .ornament-ball::after {
-      content: '';
-      position: absolute;
-      top: -26px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 2px;
+    .hanging-slot:nth-child(even) .local-pine-bough {
+      transform-origin: 85% 50%;
+    }
+
+    .local-pine-bough svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    /* Physics Pendulum Rig Pivoting Exactly at the Branch Clasp */
+    .pendulum-arm {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: 50% 2px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Metal Hook Loop & Taut Metallic Hanging Cord */
+    .wire-hook-clasp {
+      width: 14px;
       height: 16px;
-      background: var(--gold);
+      border: 2.2px solid #e6c567;
+      border-bottom: none;
+      border-radius: 9px 9px 0 0;
+      box-shadow:
+        inset 1px 1px 1px rgba(255, 255, 255, 0.7),
+        0 2px 4px rgba(0, 0, 0, 0.65);
+      margin-bottom: -2px;
+      z-index: 5;
     }
 
-    .ball-crimson { background: radial-gradient(circle at 32% 30%, #c93b52, #5e1120); }
-    .ball-emerald { background: radial-gradient(circle at 32% 30%, #2f855a, #103824); }
-    .ball-pearl   { background: radial-gradient(circle at 32% 30%, #fffdf9, #cbbba0); }
-    .ball-sapphire{ background: radial-gradient(circle at 32% 30%, #3b6ea5, #142842); }
-    .ball-plum    { background: radial-gradient(circle at 32% 30%, #8c3b6c, #3d122c); }
-    .ball-gold    {
-      background: radial-gradient(circle at 32% 30%, #fff3b0, #d4af37 55%, #8a6611);
-      box-shadow: 0 0 24px rgba(243, 215, 136, 0.55),
-                  inset -8px -10px 18px rgba(102, 70, 5, 0.5);
+    .metallic-cord {
+      width: 2px;
+      height: var(--cord-len, 64px);
+      background: repeating-linear-gradient(
+        180deg,
+        #fff2b8 0px,
+        #c79a2b 3px,
+        #7d5c10 6px,
+        #e8c564 9px
+      );
+      box-shadow: 1px 0 4px rgba(0, 0, 0, 0.75);
+    }
+
+    /* 3D Stamped Scalloped Metallic Crown Cap & Bail Ring */
+    .crown-cap-wrap {
+      position: relative;
+      width: 34px;
+      height: 22px;
+      margin-top: -3px;
+      margin-bottom: -7px;
+      z-index: 6;
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55));
+    }
+
+    .crown-cap-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Photorealistic 3D Mirror-Chrome Spherical Bauble */
+    .sphere-shadow-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      box-shadow:
+        0 26px 38px rgba(0, 0, 0, 0.78),
+        0 8px 16px rgba(0, 0, 0, 0.58),
+        0 0 28px var(--aura-glow, rgba(255, 215, 130, 0.08));
+      transition: box-shadow 0.3s ease;
+    }
+
+    .pendulum-arm:hover .sphere-shadow-wrap {
+      box-shadow:
+        0 30px 44px rgba(0, 0, 0, 0.85),
+        0 10px 20px rgba(0, 0, 0, 0.62),
+        0 0 36px var(--aura-hover, rgba(255, 225, 145, 0.36));
+    }
+
+    .metal-sphere {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      isolation: isolate;
+      /* Layer 1: High-dynamic-range metallic anodized base + core terminator + bottom bounce light */
+      background:
+        radial-gradient(
+          circle at calc(32% + var(--spec-x, 0px)) calc(26% + var(--spec-y, 0px)),
+          #ffffff 0%,
+          var(--m-highlight) 8%,
+          var(--m-bright) 22%,
+          var(--m-mid) 46%,
+          var(--m-core) 72%,
+          var(--m-abyss) 86%,
+          var(--m-bounce) 100%
+        );
+    }
+
+    /* Layer 2: Curved Spherical Chrome Environment Panorama (Pine Horizon + Reflected Tree Lights) */
+    .chrome-env-map {
+      position: absolute;
+      inset: -18%;
+      border-radius: 50%;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      opacity: 0.92;
+      transform: translate3d(var(--env-x, 0px), var(--env-y, 0px), 0);
+      background:
+        /* Reflected warm fairy light glints */
+        radial-gradient(circle 6px at 70% 38%, rgba(255, 248, 210, 0.95) 0%, transparent 100%),
+        radial-gradient(circle 4.5px at 24% 60%, rgba(255, 224, 145, 0.9) 0%, transparent 100%),
+        radial-gradient(circle 7px at 62% 68%, rgba(255, 195, 105, 0.75) 0%, transparent 100%),
+        /* Spherical room & dark evergreen branch horizon band */
+        linear-gradient(
+          176deg,
+          rgba(255, 252, 242, 0.55) 0%,
+          rgba(255, 238, 195, 0.16) 28%,
+          rgba(4, 14, 9, 0.78) 46%,
+          rgba(2, 8, 5, 0.86) 55%,
+          rgba(255, 204, 112, 0.34) 76%,
+          rgba(255, 240, 200, 0.6) 100%
+        );
+    }
+
+    /* Layer 3: Sharp Pinpoint Fairy-Light Mirror Reflections on Chrome Surface */
+    .chrome-light-glints {
+      position: absolute;
+      inset: -12%;
+      pointer-events: none;
+      transform: translate3d(calc(var(--env-x, 0px) * 0.75), calc(var(--env-y, 0px) * 0.75), 0);
+      background:
+        radial-gradient(circle 2.5px at 72% 43%, #fffdf5 0%, rgba(255, 215, 110, 0.7) 45%, transparent 100%),
+        radial-gradient(circle 2px at 66% 47%, #fffdf5 0%, rgba(255, 190, 95, 0.65) 50%, transparent 100%),
+        radial-gradient(circle 2.2px at 26% 57%, #fff8dc 0%, rgba(255, 215, 120, 0.6) 50%, transparent 100%),
+        radial-gradient(circle 3px at 59% 73%, rgba(255, 230, 155, 0.85) 0%, transparent 100%);
+      opacity: 0.88;
+    }
+
+    /* Layer 4: Crisp Curved Studio/Window Specular Reflection */
+    .chrome-specular-window {
+      position: absolute;
+      top: 12%;
+      left: 16%;
+      width: 34%;
+      height: 24%;
+      border-radius: 50% 45% 48% 52% / 58% 42% 55% 45%;
+      background: linear-gradient(
+        142deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 253, 246, 0.78) 38%,
+        rgba(255, 255, 255, 0.12) 72%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform:
+        translate3d(calc(var(--spec-x, 0px) * 0.45), calc(var(--spec-y, 0px) * 0.45), 0)
+        rotate(-32deg)
+        skewX(-10deg);
+      filter: blur(0.45px);
+      pointer-events: none;
+    }
+
+    /* Secondary crisp catchlight dot */
+    .chrome-specular-dot {
+      position: absolute;
+      top: 35%;
+      left: 14%;
+      width: 8px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      transform:
+        translate3d(calc(var(--spec-x, 0px) * 0.35), calc(var(--spec-y, 0px) * 0.35), 0)
+        rotate(-28deg);
+      pointer-events: none;
+    }
+
+    /* Layer 5: Grazing Fresnel Rim Glint & Crown-Cap Contact Shadow */
+    .metal-sphere::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        /* Ambient occlusion right under the metal cap */
+        radial-gradient(ellipse 36% 12% at 50% 2%, rgba(0, 0, 0, 0.68) 0%, transparent 100%),
+        /* Grazing crescent rim reflection at bottom-right */
+        radial-gradient(circle at 38% 36%, transparent 58%, var(--m-rim) 94%, rgba(255, 252, 240, 0.7) 100%);
+      box-shadow:
+        inset 2.5px 3px 6px rgba(255, 255, 255, 0.62),
+        inset -4px -6px 12px var(--m-rim),
+        inset 0 0 16px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Six Mirror-Finish Metallic Color Palettes */
+    .chrome-crimson {
+      --m-highlight: #ffd6de;
+      --m-bright: #e3294b;
+      --m-mid: #980f29;
+      --m-core: #3c030e;
+      --m-abyss: #1f0107;
+      --m-bounce: #c93b54;
+      --m-rim: rgba(255, 130, 155, 0.55);
+      --aura-hover: rgba(235, 65, 95, 0.42);
+    }
+
+    .chrome-emerald {
+      --m-highlight: #d4ffea;
+      --m-bright: #24a86c;
+      --m-mid: #0d693e;
+      --m-core: #032916;
+      --m-abyss: #01140a;
+      --m-bounce: #2da66d;
+      --m-rim: rgba(130, 255, 195, 0.5);
+      --aura-hover: rgba(52, 199, 130, 0.4);
+    }
+
+    .chrome-pearl {
+      --m-highlight: #ffffff;
+      --m-bright: #f4eee1;
+      --m-mid: #b8ad99;
+      --m-core: #564e42;
+      --m-abyss: #2e2922;
+      --m-bounce: #efe5d0;
+      --m-rim: rgba(255, 250, 238, 0.75);
+      --aura-hover: rgba(255, 246, 220, 0.48);
+    }
+
+    .chrome-sapphire {
+      --m-highlight: #d9ecff;
+      --m-bright: #2d7be0;
+      --m-mid: #12448a;
+      --m-core: #05193b;
+      --m-abyss: #020c1f;
+      --m-bounce: #3d87e6;
+      --m-rim: rgba(140, 200, 255, 0.55);
+      --aura-hover: rgba(70, 150, 245, 0.42);
+    }
+
+    .chrome-plum {
+      --m-highlight: #fbd9f5;
+      --m-bright: #b53892;
+      --m-mid: #6e1656;
+      --m-core: #2b0421;
+      --m-abyss: #160111;
+      --m-bounce: #b84898;
+      --m-rim: rgba(245, 150, 220, 0.52);
+      --aura-hover: rgba(195, 75, 162, 0.42);
+    }
+
+    .chrome-gold {
+      --m-highlight: #ffffff;
+      --m-bright: #ffe680;
+      --m-mid: #d49b24;
+      --m-core: #5c3c04;
+      --m-abyss: #301e01;
+      --m-bounce: #ffdf73;
+      --m-rim: rgba(255, 236, 150, 0.82);
+      --aura-glow: rgba(243, 215, 136, 0.36);
+      --aura-hover: rgba(255, 225, 115, 0.68);
+    }
+
+    /* Subtle Label Plaque Beneath Each Hanging Ornament */
+    .ornament-tag-pill {
+      margin-top: 1.1rem;
+      background: rgba(9, 25, 17, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 999px;
+      padding: 0.42rem 1.15rem 0.48rem;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .hanging-slot:hover .ornament-tag-pill {
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
     }
 
     .ornament-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       color: var(--cream);
-      margin-bottom: 0.25rem;
+      line-height: 1.15;
     }
 
     .ornament-status {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--gold-bright);
-      opacity: 0.85;
+      opacity: 0.9;
+      margin-top: 0.1rem;
     }
 
     /* Ornament Modal */
@@ -1006,6 +1312,12 @@
       font-size: 0.88rem;
     }
 
+    @media (max-width: 820px) {
+      .zoomed-boughs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 640px) {
       .topbar-inner {
         justify-content: center;
@@ -1017,6 +1329,13 @@
         width: 42px;
         height: 48px;
         margin-left: -21px;
+      }
+      .zoomed-tree-viewport {
+        padding: 1rem 0.85rem 2.2rem;
+      }
+      .sphere-shadow-wrap {
+        width: 94px;
+        height: 94px;
       }
       .scripture-card,
       .letter-sheet {
@@ -1509,7 +1828,7 @@
 
     <div class="divider"></div>
 
-    <!-- 5. SIX CLICKABLE KEEPSAKE ORNAMENTS -->
+    <!-- 5. SIX CLICKABLE KEEPSAKE ORNAMENTS (ZOOMED-IN PINE TREE & 3D METALLIC SPHERES) -->
     <section id="ornaments" class="section">
       <div class="section-header">
         <span class="section-eyebrow">Interactive Keepsakes</span>
@@ -1517,41 +1836,257 @@
         <p>Tap each ornament to unwrap a note of gratitude, a prayer, and one special Golden Ornament surprise.</p>
       </div>
 
-      <div class="ornaments-grid">
-        <div class="ornament-item" onclick="openOrnament(0)">
-          <div class="ornament-ball ball-crimson"></div>
-          <div class="ornament-label">Your Kind Heart</div>
-          <div class="ornament-status" id="status-0">Tap to open</div>
+      <!-- Reusable SVG Defs for Macro Pine Needles & 3D Metallic Crown Caps -->
+      <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+        <defs>
+          <linearGradient id="brassCapGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6e4f0c"/>
+            <stop offset="26%" stop-color="#f7df8b"/>
+            <stop offset="48%" stop-color="#fff9db"/>
+            <stop offset="72%" stop-color="#c99728"/>
+            <stop offset="100%" stop-color="#573d06"/>
+          </linearGradient>
+          <linearGradient id="silverCapGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#59544c"/>
+            <stop offset="28%" stop-color="#f2eee6"/>
+            <stop offset="50%" stop-color="#ffffff"/>
+            <stop offset="75%" stop-color="#b8b0a2"/>
+            <stop offset="100%" stop-color="#47423b"/>
+          </linearGradient>
+          <!-- Realistic Zoomed-In Pine Branch Cluster with Needles & Fairy Bulbs -->
+          <g id="macro-pine-branch">
+            <!-- Deep shadow needle fan -->
+            <g stroke="#071a10" stroke-width="3.2" stroke-linecap="round">
+              <path d="M8 38L36 10M24 39L56 8M44 40L78 10M66 41L102 9M90 42L126 11M114 42L148 10M138 42L172 12M162 42L196 10M186 41L220 11M210 40L244 12M234 39L266 14"/>
+              <path d="M12 40L42 68M34 41L66 71M58 42L92 72M82 42L116 73M108 43L142 72M134 43L168 73M158 42L192 71M182 42L216 70M206 41L238 68M230 39L260 64"/>
+            </g>
+            <!-- Mid-tone lush fir needles -->
+            <g stroke="#16492f" stroke-width="2.4" stroke-linecap="round">
+              <path d="M14 38L44 12M32 39L64 11M52 40L86 13M74 41L110 12M98 42L134 13M122 42L156 12M146 42L180 14M170 41L204 13M194 40L228 14M218 39L250 15"/>
+              <path d="M18 40L48 65M40 41L74 68M64 42L98 69M88 43L124 70M114 43L148 69M140 43L174 69M164 42L198 68M188 41L222 66M212 40L244 63"/>
+            </g>
+            <!-- Woody bark twig -->
+            <path d="M2 37Q140 47 278 36" stroke="#4e301b" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M2 36Q140 46 278 35" stroke="#75492b" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Sunlit / fairy-lit front fir needles -->
+            <g stroke="#28734c" stroke-width="2" stroke-linecap="round">
+              <path d="M22 38L48 16M46 40L74 16M70 41L100 17M96 42L126 17M124 43L152 17M150 42L178 18M176 42L206 17M202 41L232 18M228 39L256 19"/>
+              <path d="M26 40L54 62M50 41L80 65M76 42L108 66M104 43L134 67M130 43L160 66M156 42L188 65M182 42L212 63M208 40L236 60"/>
+            </g>
+            <!-- Highlighted emerald tips near warm lights -->
+            <g stroke="#469e6d" stroke-width="1.4" stroke-linecap="round" opacity="0.85">
+              <path d="M60 41L84 22M112 43L136 22M164 42L188 23M92 43L116 62M144 43L168 62"/>
+            </g>
+            <!-- Warm micro-LED lights nestled in needles -->
+            <circle cx="68" cy="34" r="5" fill="#ffdf85" opacity="0.45"/>
+            <circle cx="68" cy="34" r="2.3" fill="#fffdf4"/>
+            <circle cx="206" cy="36" r="5.5" fill="#ffcf70" opacity="0.45"/>
+            <circle cx="206" cy="36" r="2.4" fill="#fffdf4"/>
+          </g>
+        </defs>
+      </svg>
+
+      <div class="zoomed-tree-viewport" id="zoomed-tree-viewport">
+        <!-- Deep Out-of-Focus Tree Interior & Warm Bokeh Lights -->
+        <div class="tree-depth-backdrop" aria-hidden="true">
+          <svg class="tree-depth-svg" viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid slice" fill="none">
+            <!-- Deep silhouette boughs inside the tree -->
+            <path d="M-60 90Q260 170 540 110Q790 60 1060 130" stroke="#07180f" stroke-width="65" stroke-linecap="round"/>
+            <path d="M-40 270Q310 340 580 280Q830 230 1050 300" stroke="#06150d" stroke-width="75" stroke-linecap="round"/>
+            <path d="M-50 470Q260 540 560 480Q820 430 1060 510" stroke="#07170e" stroke-width="70" stroke-linecap="round"/>
+            <!-- Soft draped background light wire -->
+            <path d="M40 150Q280 240 520 165Q760 95 960 190" stroke="rgba(212,175,55,0.16)" stroke-width="2" fill="none"/>
+            <path d="M30 430Q290 520 540 445Q780 375 970 465" stroke="rgba(212,175,55,0.15)" stroke-width="2" fill="none"/>
+          </svg>
+
+          <!-- Warm Out-of-Focus Christmas Bokeh Orbs -->
+          <span class="bokeh-orb" style="width:74px;height:74px;left:8%;top:14%;--blur:12px;--op:0.42;--bdur:4.2s;--bdelay:0.2s;"></span>
+          <span class="bokeh-orb" style="width:52px;height:52px;left:26%;top:38%;--blur:9px;--op:0.35;--bokeh-col:#ffb076;--bdur:5.1s;--bdelay:1.1s;"></span>
+          <span class="bokeh-orb" style="width:88px;height:88px;left:48%;top:18%;--blur:15px;--op:0.38;--bdur:4.8s;--bdelay:0.6s;"></span>
+          <span class="bokeh-orb" style="width:62px;height:62px;left:73%;top:12%;--blur:11px;--op:0.44;--bdur:3.9s;--bdelay:1.5s;"></span>
+          <span class="bokeh-orb" style="width:68px;height:68px;left:88%;top:42%;--blur:12px;--op:0.36;--bokeh-col:#ffc478;--bdur:5.4s;--bdelay:0.4s;"></span>
+          <span class="bokeh-orb" style="width:80px;height:80px;left:16%;top:68%;--blur:14px;--op:0.36;--bdur:4.6s;--bdelay:1.8s;"></span>
+          <span class="bokeh-orb" style="width:58px;height:58px;left:42%;top:74%;--blur:10px;--op:0.34;--bokeh-col:#ff9e80;--bdur:4.1s;--bdelay:0.9s;"></span>
+          <span class="bokeh-orb" style="width:92px;height:92px;left:80%;top:70%;--blur:15px;--op:0.48;--bdur:5.0s;--bdelay:0.3s;"></span>
         </div>
 
-        <div class="ornament-item" onclick="openOrnament(1)">
-          <div class="ornament-ball ball-emerald"></div>
-          <div class="ornament-label">Your Faith</div>
-          <div class="ornament-status" id="status-1">Tap to open</div>
-        </div>
+        <!-- Six Hanging 3D Metallic Spherical Ornaments Attached to Pine Boughs -->
+        <div class="zoomed-boughs-grid">
 
-        <div class="ornament-item" onclick="openOrnament(2)">
-          <div class="ornament-ball ball-pearl"></div>
-          <div class="ornament-label">Your Laughter</div>
-          <div class="ornament-status" id="status-2">Tap to open</div>
-        </div>
+          <!-- Ornament 0: Crimson Mirror Chrome -->
+          <div class="hanging-slot" data-ornament-slot="0" data-cord="58">
+            <div class="local-pine-bough">
+              <svg viewBox="0 0 280 80"><use href="#macro-pine-branch"/></svg>
+            </div>
+            <div class="pendulum-arm" style="--cord-len: 58px;" onclick="openOrnament(0)" role="button" tabindex="0" aria-label="Your Kind Heart Ornament">
+              <div class="wire-hook-clasp"></div>
+              <div class="metallic-cord"></div>
+              <div class="crown-cap-wrap">
+                <svg viewBox="0 0 36 24">
+                  <circle cx="18" cy="5" r="4.2" stroke="url(#brassCapGrad)" stroke-width="2.2" fill="none"/>
+                  <path d="M8 9H28L30 18L25 15L21 19L18 15L15 19L11 15L6 18L8 9Z" fill="url(#brassCapGrad)"/>
+                </svg>
+              </div>
+              <div class="sphere-shadow-wrap">
+                <div class="metal-sphere chrome-crimson">
+                  <div class="chrome-env-map"></div>
+                  <div class="chrome-light-glints"></div>
+                  <div class="chrome-specular-window"></div>
+                  <div class="chrome-specular-dot"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ornament-tag-pill" onclick="openOrnament(0)">
+              <div class="ornament-label">Your Kind Heart</div>
+              <div class="ornament-status" id="status-0">Tap to open</div>
+            </div>
+          </div>
 
-        <div class="ornament-item" onclick="openOrnament(3)">
-          <div class="ornament-ball ball-sapphire"></div>
-          <div class="ornament-label">My Prayer for You</div>
-          <div class="ornament-status" id="status-3">Tap to open</div>
-        </div>
+          <!-- Ornament 1: Emerald Mirror Chrome -->
+          <div class="hanging-slot" data-ornament-slot="1" data-cord="84">
+            <div class="local-pine-bough">
+              <svg viewBox="0 0 280 80"><use href="#macro-pine-branch"/></svg>
+            </div>
+            <div class="pendulum-arm" style="--cord-len: 84px;" onclick="openOrnament(1)" role="button" tabindex="0" aria-label="Your Faith Ornament">
+              <div class="wire-hook-clasp"></div>
+              <div class="metallic-cord"></div>
+              <div class="crown-cap-wrap">
+                <svg viewBox="0 0 36 24">
+                  <circle cx="18" cy="5" r="4.2" stroke="url(#brassCapGrad)" stroke-width="2.2" fill="none"/>
+                  <path d="M8 9H28L30 18L25 15L21 19L18 15L15 19L11 15L6 18L8 9Z" fill="url(#brassCapGrad)"/>
+                </svg>
+              </div>
+              <div class="sphere-shadow-wrap">
+                <div class="metal-sphere chrome-emerald">
+                  <div class="chrome-env-map"></div>
+                  <div class="chrome-light-glints"></div>
+                  <div class="chrome-specular-window"></div>
+                  <div class="chrome-specular-dot"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ornament-tag-pill" onclick="openOrnament(1)">
+              <div class="ornament-label">Your Faith</div>
+              <div class="ornament-status" id="status-1">Tap to open</div>
+            </div>
+          </div>
 
-        <div class="ornament-item" onclick="openOrnament(4)">
-          <div class="ornament-ball ball-plum"></div>
-          <div class="ornament-label">Our Future</div>
-          <div class="ornament-status" id="status-4">Tap to open</div>
-        </div>
+          <!-- Ornament 2: Silver-Pearl Platinum Chrome -->
+          <div class="hanging-slot" data-ornament-slot="2" data-cord="66">
+            <div class="local-pine-bough">
+              <svg viewBox="0 0 280 80"><use href="#macro-pine-branch"/></svg>
+            </div>
+            <div class="pendulum-arm" style="--cord-len: 66px;" onclick="openOrnament(2)" role="button" tabindex="0" aria-label="Your Laughter Ornament">
+              <div class="wire-hook-clasp"></div>
+              <div class="metallic-cord"></div>
+              <div class="crown-cap-wrap">
+                <svg viewBox="0 0 36 24">
+                  <circle cx="18" cy="5" r="4.2" stroke="url(#silverCapGrad)" stroke-width="2.2" fill="none"/>
+                  <path d="M8 9H28L30 18L25 15L21 19L18 15L15 19L11 15L6 18L8 9Z" fill="url(#silverCapGrad)"/>
+                </svg>
+              </div>
+              <div class="sphere-shadow-wrap">
+                <div class="metal-sphere chrome-pearl">
+                  <div class="chrome-env-map"></div>
+                  <div class="chrome-light-glints"></div>
+                  <div class="chrome-specular-window"></div>
+                  <div class="chrome-specular-dot"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ornament-tag-pill" onclick="openOrnament(2)">
+              <div class="ornament-label">Your Laughter</div>
+              <div class="ornament-status" id="status-2">Tap to open</div>
+            </div>
+          </div>
 
-        <div class="ornament-item" onclick="openOrnament(5)">
-          <div class="ornament-ball ball-gold"></div>
-          <div class="ornament-label">Golden Surprise</div>
-          <div class="ornament-status" id="status-5">✦ Special Gift</div>
+          <!-- Ornament 3: Sapphire Cobalt Mirror Chrome -->
+          <div class="hanging-slot" data-ornament-slot="3" data-cord="78">
+            <div class="local-pine-bough">
+              <svg viewBox="0 0 280 80"><use href="#macro-pine-branch"/></svg>
+            </div>
+            <div class="pendulum-arm" style="--cord-len: 78px;" onclick="openOrnament(3)" role="button" tabindex="0" aria-label="My Prayer for You Ornament">
+              <div class="wire-hook-clasp"></div>
+              <div class="metallic-cord"></div>
+              <div class="crown-cap-wrap">
+                <svg viewBox="0 0 36 24">
+                  <circle cx="18" cy="5" r="4.2" stroke="url(#silverCapGrad)" stroke-width="2.2" fill="none"/>
+                  <path d="M8 9H28L30 18L25 15L21 19L18 15L15 19L11 15L6 18L8 9Z" fill="url(#silverCapGrad)"/>
+                </svg>
+              </div>
+              <div class="sphere-shadow-wrap">
+                <div class="metal-sphere chrome-sapphire">
+                  <div class="chrome-env-map"></div>
+                  <div class="chrome-light-glints"></div>
+                  <div class="chrome-specular-window"></div>
+                  <div class="chrome-specular-dot"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ornament-tag-pill" onclick="openOrnament(3)">
+              <div class="ornament-label">My Prayer for You</div>
+              <div class="ornament-status" id="status-3">Tap to open</div>
+            </div>
+          </div>
+
+          <!-- Ornament 4: Imperial Plum Mirror Chrome -->
+          <div class="hanging-slot" data-ornament-slot="4" data-cord="54">
+            <div class="local-pine-bough">
+              <svg viewBox="0 0 280 80"><use href="#macro-pine-branch"/></svg>
+            </div>
+            <div class="pendulum-arm" style="--cord-len: 54px;" onclick="openOrnament(4)" role="button" tabindex="0" aria-label="Our Future Ornament">
+              <div class="wire-hook-clasp"></div>
+              <div class="metallic-cord"></div>
+              <div class="crown-cap-wrap">
+                <svg viewBox="0 0 36 24">
+                  <circle cx="18" cy="5" r="4.2" stroke="url(#brassCapGrad)" stroke-width="2.2" fill="none"/>
+                  <path d="M8 9H28L30 18L25 15L21 19L18 15L15 19L11 15L6 18L8 9Z" fill="url(#brassCapGrad)"/>
+                </svg>
+              </div>
+              <div class="sphere-shadow-wrap">
+                <div class="metal-sphere chrome-plum">
+                  <div class="chrome-env-map"></div>
+                  <div class="chrome-light-glints"></div>
+                  <div class="chrome-specular-window"></div>
+                  <div class="chrome-specular-dot"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ornament-tag-pill" onclick="openOrnament(4)">
+              <div class="ornament-label">Our Future</div>
+              <div class="ornament-status" id="status-4">Tap to open</div>
+            </div>
+          </div>
+
+          <!-- Ornament 5: 24K Mirror Gold Chrome (Golden Surprise) -->
+          <div class="hanging-slot" data-ornament-slot="5" data-cord="88">
+            <div class="local-pine-bough">
+              <svg viewBox="0 0 280 80"><use href="#macro-pine-branch"/></svg>
+            </div>
+            <div class="pendulum-arm" style="--cord-len: 88px;" onclick="openOrnament(5)" role="button" tabindex="0" aria-label="Golden Surprise Ornament">
+              <div class="wire-hook-clasp"></div>
+              <div class="metallic-cord"></div>
+              <div class="crown-cap-wrap">
+                <svg viewBox="0 0 36 24">
+                  <circle cx="18" cy="5" r="4.2" stroke="url(#brassCapGrad)" stroke-width="2.2" fill="none"/>
+                  <path d="M8 9H28L30 18L25 15L21 19L18 15L15 19L11 15L6 18L8 9Z" fill="url(#brassCapGrad)"/>
+                </svg>
+              </div>
+              <div class="sphere-shadow-wrap">
+                <div class="metal-sphere chrome-gold">
+                  <div class="chrome-env-map"></div>
+                  <div class="chrome-light-glints"></div>
+                  <div class="chrome-specular-window"></div>
+                  <div class="chrome-specular-dot"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ornament-tag-pill" onclick="openOrnament(5)">
+              <div class="ornament-label">Golden Surprise</div>
+              <div class="ornament-status" id="status-5">✦ Special Gift</div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -1918,7 +2453,7 @@
     }
 
     /* =========================================
-       6. SIX CLICKABLE ORNAMENTS MODAL
+       6. SIX CLICKABLE ORNAMENTS MODAL + PENDULUM PHYSICS
        ========================================= */
     const ornamentData = [
       {
@@ -1959,7 +2494,159 @@
       }
     ];
 
+    // Smooth Spherical Pendulum & Metallic Reflection Physics
+    const pendulumItems = [];
+    let prevPointerX = null;
+    let prevPointerY = null;
+    let prevPointerT = performance.now();
+    let pointerVX = 0;
+    let pointerVY = 0;
+
+    window.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      const dt = Math.max(8, now - prevPointerT);
+      if (prevPointerX !== null) {
+        pointerVX = ((e.clientX - prevPointerX) / dt) * 16;
+        pointerVY = ((e.clientY - prevPointerY) / dt) * 16;
+      }
+      prevPointerX = e.clientX;
+      prevPointerY = e.clientY;
+      prevPointerT = now;
+    }, { passive: true });
+
+    document.querySelectorAll('.hanging-slot').forEach((slot, idx) => {
+      const arm = slot.querySelector('.pendulum-arm');
+      const sphere = slot.querySelector('.metal-sphere');
+      const bough = slot.querySelector('.local-pine-bough');
+      const cordLen = parseFloat(slot.getAttribute('data-cord') || '68');
+
+      const state = {
+        idx,
+        arm,
+        sphere,
+        bough,
+        cordLen,
+        angleZ: (idx % 2 === 0 ? 1 : -1) * 0.8,
+        velZ: 0,
+        angleX: 0,
+        velX: 0,
+        boughDip: 0,
+        velDip: 0,
+        hoverSpecX: 0,
+        hoverSpecY: 0,
+        targetSpecX: 0,
+        targetSpecY: 0,
+        phase: idx * 1.15
+      };
+
+      // Impart smooth physical momentum when hovering onto the sphere
+      arm.addEventListener('pointerenter', (e) => {
+        const rect = sphere.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const offsetNorm = (e.clientX - centerX) / (rect.width / 2);
+
+        const speedImpulse = Math.max(-135, Math.min(135, -pointerVX * 4.2));
+        const edgeNudge = -offsetNorm * 42;
+        const impulseZ = Math.abs(speedImpulse) > 14 ? speedImpulse : edgeNudge || 34;
+
+        state.velZ += impulseZ;
+        state.velX += Math.max(-65, Math.min(65, pointerVY * 2.4 + 18));
+        state.velDip += Math.min(26, Math.abs(impulseZ) * 0.18 + 8);
+
+        // Subtle sympathetic vibration along neighboring branch ornaments
+        pendulumItems.forEach((other) => {
+          if (other.idx !== idx && Math.floor(other.idx / 3) === Math.floor(idx / 3)) {
+            other.velZ += impulseZ * 0.14;
+            other.velDip += 3.5;
+          }
+        });
+      });
+
+      // Continuous subtle interaction & live chrome specular tracking across the curved metal surface
+      arm.addEventListener('pointermove', (e) => {
+        const rect = sphere.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+        const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+
+        state.targetSpecX = nx * 7.5;
+        state.targetSpecY = ny * 7.5;
+
+        state.velZ += Math.max(-9, Math.min(9, -pointerVX * 0.24));
+        state.velX += Math.max(-6, Math.min(6, pointerVY * 0.16));
+      });
+
+      arm.addEventListener('pointerleave', () => {
+        state.targetSpecX = 0;
+        state.targetSpecY = 0;
+      });
+
+      // Keyboard accessibility
+      arm.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openOrnament(idx);
+        }
+      });
+
+      pendulumItems.push(state);
+    });
+
+    let lastPhysicsTime = performance.now();
+    function stepOrnamentPhysics(now) {
+      const dt = Math.min(0.034, (now - lastPhysicsTime) / 1000);
+      lastPhysicsTime = now;
+      const tSec = now * 0.001;
+
+      for (const s of pendulumItems) {
+        // Gentle ambient draft on the tree so ornaments breathe softly at rest
+        const breeze = Math.sin(tSec * 1.25 + s.phase) * 1.6;
+        const stiffness = 1350 / s.cordLen; // Shorter cords swing slightly quicker than longer cords
+        const damping = Math.exp(-1.75 * dt);
+
+        // Side-to-side spherical pendulum restoring torque
+        const accelZ = -stiffness * Math.sin((s.angleZ * Math.PI) / 180) + breeze;
+        s.velZ = (s.velZ + accelZ * dt * 60) * damping;
+        s.angleZ = Math.max(-28, Math.min(28, s.angleZ + s.velZ * dt));
+
+        // Front-to-back 3D depth pendulum swing
+        const accelX = -stiffness * 0.92 * Math.sin((s.angleX * Math.PI) / 180);
+        s.velX = (s.velX + accelX * dt * 60) * damping;
+        s.angleX = Math.max(-18, Math.min(18, s.angleX + s.velX * dt));
+
+        // Elastic pine bough flex above the hook
+        const accelDip = -28 * s.boughDip;
+        s.velDip = (s.velDip + accelDip * dt) * Math.exp(-5.5 * dt);
+        s.boughDip = Math.max(-3.5, Math.min(5, s.boughDip + s.velDip * dt));
+
+        // Smooth interpolation of specular & chrome horizon reflections
+        s.hoverSpecX += (s.targetSpecX - s.hoverSpecX) * 0.16;
+        s.hoverSpecY += (s.targetSpecY - s.hoverSpecY) * 0.16;
+
+        s.arm.style.transform = `rotateZ(${s.angleZ.toFixed(2)}deg) rotateX(${s.angleX.toFixed(2)}deg)`;
+
+        const branchTilt = (s.idx % 2 === 0 ? 1 : -1) * s.boughDip * 0.42;
+        s.bough.style.transform = `translateY(${(s.boughDip * 0.7).toFixed(2)}px) rotate(${branchTilt.toFixed(2)}deg)`;
+
+        // Shift metallic environment reflections dynamically as the sphere swings in space
+        const envX = -s.angleZ * 0.75 + s.hoverSpecX * 1.3;
+        const envY = s.angleX * 0.55 + s.hoverSpecY * 1.1;
+        s.sphere.style.setProperty('--env-x', `${envX.toFixed(2)}px`);
+        s.sphere.style.setProperty('--env-y', `${envY.toFixed(2)}px`);
+        s.sphere.style.setProperty('--spec-x', `${(s.hoverSpecX - s.angleZ * 0.22).toFixed(2)}px`);
+        s.sphere.style.setProperty('--spec-y', `${(s.hoverSpecY + s.angleX * 0.18).toFixed(2)}px`);
+      }
+
+      requestAnimationFrame(stepOrnamentPhysics);
+    }
+    requestAnimationFrame(stepOrnamentPhysics);
+
     function openOrnament(index) {
+      // Give the clicked ornament a gentle physical swing when tapped
+      if (pendulumItems[index]) {
+        pendulumItems[index].velZ += (index % 2 === 0 ? 48 : -48);
+        pendulumItems[index].velDip += 10;
+      }
+
       const data = ornamentData[index];
       document.getElementById('modal-badge').textContent = data.badge;
       document.getElementById('modal-title').textContent = data.title;
