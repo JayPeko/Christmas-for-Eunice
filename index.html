@@ -223,7 +223,7 @@
     .papercut-showcase {
       position: relative;
       max-width: 980px;
-      margin: 0 auto 1.6rem;
+      margin: 0 auto 1.5rem;
       user-select: none;
     }
 
@@ -261,12 +261,12 @@
       overflow: visible;
     }
 
-    /* Thick Sculpted 3D "Merry Christmas" Overlapping & Layering on Top of the Tree */
+    /* Thick Sculpted 3D "Merry Christmas, Eunice" Overlapping & Layering on Top of the Tree */
     .hero-merry-3d-plane {
       position: absolute;
       left: -8%;
       width: 116%;
-      top: 18.5%;
+      top: 21.5%;
       transform: translateZ(142px) rotate(-2.5deg);
       pointer-events: none;
       z-index: 30;
@@ -276,11 +276,11 @@
     .hero-merry-3d {
       font-family: 'Great Vibes', cursive;
       font-weight: 400;
-      font-size: clamp(3.9rem, 10.6vw, 8.5rem);
-      line-height: 1.02;
       color: var(--gold-bright);
-      letter-spacing: 0.015em;
-      display: inline-block;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       padding: 0 0.25em;
       /* Multi-layer 3D solid block extrusion + bright top bevel + deep shadow cast onto tree */
       text-shadow:
@@ -304,15 +304,22 @@
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
     }
 
-    /* Recipient Greeting & Lead Under the Giant Tree */
-    .hero-recipient-banner {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.9rem, 4vw, 2.85rem);
-      font-weight: 600;
-      color: var(--cream);
-      margin: 0.35rem auto 0.65rem;
-      letter-spacing: 0.03em;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    .hero-merry-line {
+      display: block;
+      white-space: nowrap;
+      font-size: clamp(3.1rem, 8.6vw, 6.9rem);
+      line-height: 1.02;
+      letter-spacing: 0.015em;
+    }
+
+    .hero-merry-name {
+      display: block;
+      white-space: nowrap;
+      font-size: clamp(3.5rem, 9.8vw, 7.8rem);
+      line-height: 0.94;
+      letter-spacing: 0.02em;
+      margin-top: -0.02em;
+      padding: 0 0.18em;
     }
 
     .hero-lead {
@@ -1145,7 +1152,7 @@
       .hero-merry-3d-plane {
         left: -2%;
         width: 104%;
-        top: 19.5%;
+        top: 22%;
       }
       .paper-star-topper {
         width: 104px;
@@ -1164,7 +1171,13 @@
         justify-content: center;
       }
       .nav-links {
-        display: none;
+        display: flex;
+        justify-content: center;
+        gap: 0.85rem;
+        width: 100%;
+      }
+      .nav-links a {
+        font-size: 0.8rem;
       }
       .hero {
         padding: 1.2rem 0.65rem 3.4rem;
@@ -1173,8 +1186,10 @@
         width: 88px;
         top: 0.25rem;
       }
+      .hero-merry-3d-plane {
+        top: 23%;
+      }
       .hero-merry-3d {
-        font-size: clamp(3.15rem, 13.5vw, 4.9rem);
         text-shadow:
           0 -1px 0 #fffdf2,
           0.5px 1px 0 #ecd078,
@@ -1188,6 +1203,12 @@
           6px 16px 14px rgba(3, 10, 6, 0.9),
           0 20px 28px rgba(0, 0, 0, 0.8),
           0 0 28px rgba(243, 215, 136, 0.5);
+      }
+      .hero-merry-line {
+        font-size: clamp(2.35rem, 10.4vw, 4.1rem);
+      }
+      .hero-merry-name {
+        font-size: clamp(2.7rem, 11.8vw, 4.6rem);
       }
       .paper-star-topper {
         width: 82px;
@@ -1799,9 +1820,12 @@
             <!-- Plane 118px: Floating Paper Sparkles -->
             <div id="tree-sparkles" class="sparkle-plane"></div>
 
-            <!-- Plane 142px: Giant Thick 3D "Merry Christmas" Text Layering on Top of the Tree -->
+            <!-- Plane 142px: Giant Thick 3D "Merry Christmas, Eunice" Text Layering on Top of the Tree -->
             <div class="hero-merry-3d-plane">
-              <h1 class="hero-merry-3d">Merry Christmas</h1>
+              <h1 class="hero-merry-3d">
+                <span class="hero-merry-line">Merry Christmas,</span>
+                <span class="hero-merry-name">Eunice</span>
+              </h1>
             </div>
 
           </div>
@@ -1813,7 +1837,6 @@
         </div>
       </div>
 
-      <div class="hero-recipient-banner">For [Her Name]</div>
       <p class="hero-lead">
         A cozy Christmas corner celebrating the birth of Jesus and the blessing of walking through life hand-in-hand with you.
       </p>
@@ -2043,6 +2066,88 @@
   </div>
 
   <script>
+    /* =========================================
+       0. SMOOTH EASED SCROLLING FOR NAV TABS & ANCHORS
+       ========================================= */
+    let activeScrollRaf = null;
+
+    function easeInOutQuart(t) {
+      return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    }
+
+    function cancelSmoothScroll() {
+      if (activeScrollRaf) {
+        cancelAnimationFrame(activeScrollRaf);
+        activeScrollRaf = null;
+        document.documentElement.style.scrollBehavior = '';
+      }
+    }
+
+    window.addEventListener('wheel', cancelSmoothScroll, { passive: true });
+    window.addEventListener('touchstart', cancelSmoothScroll, { passive: true });
+
+    function smoothScrollToY(targetY, duration) {
+      cancelSmoothScroll();
+
+      const startY = window.scrollY || window.pageYOffset;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const clampedTargetY = Math.max(0, Math.min(targetY, maxScroll));
+      const distance = clampedTargetY - startY;
+
+      if (Math.abs(distance) < 2) {
+        window.scrollTo(0, clampedTargetY);
+        return;
+      }
+
+      const htmlEl = document.documentElement;
+      htmlEl.style.scrollBehavior = 'auto';
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeInOutQuart(progress);
+
+        window.scrollTo(0, startY + distance * eased);
+
+        if (progress < 1) {
+          activeScrollRaf = requestAnimationFrame(step);
+        } else {
+          htmlEl.style.scrollBehavior = '';
+          activeScrollRaf = null;
+        }
+      }
+
+      activeScrollRaf = requestAnimationFrame(step);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        const hash = this.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const targetEl = document.querySelector(hash);
+        if (!targetEl) return;
+
+        e.preventDefault();
+
+        const topbar = document.querySelector('.topbar');
+        const topbarOffset = topbar ? topbar.offsetHeight : 0;
+        const currentY = window.scrollY || window.pageYOffset;
+        const targetY = hash === '#top'
+          ? 0
+          : targetEl.getBoundingClientRect().top + currentY - topbarOffset + 4;
+
+        const distance = Math.abs(targetY - currentY);
+        const duration = Math.min(1200, Math.max(750, distance * 0.48));
+
+        smoothScrollToY(targetY, duration);
+
+        if (history.pushState) {
+          history.pushState(null, '', hash);
+        }
+      });
+    });
+
     /* =========================================
        1. GENTLE SNOWFALL CANVAS
        ========================================= */
