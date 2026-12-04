@@ -76,4 +76,1339 @@
 
     .section {
       max-width: 1080px;
-      margin: 0
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-bright);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--cream-muted);
+      font-size: 0.98rem;
+    }
+
+    .divider {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+
+    /* 1. Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 28, 20, 0.82);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--cream-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(110, 29, 47, 0.45));
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .music-btn.playing {
+      background: linear-gradient(135deg, var(--gold), #b98f22);
+      color: var(--bg-deep);
+      font-weight: 600;
+    }
+
+    /* 2. Hero & Countdown */
+    .hero {
+      text-align: center;
+      padding: 5.5rem 1.5rem 4.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .star-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.25rem;
+      filter: drop-shadow(0 0 18px rgba(243, 215, 136, 0.65));
+      animation: pulseStar 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseStar {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    .hero-script {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.3rem);
+      line-height: 1.12;
+      margin-bottom: 1.2rem;
+      color: var(--cream);
+    }
+
+    .hero-lead {
+      max-width: 630px;
+      margin: 0 auto 2.5rem;
+      color: var(--cream-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Countdown Box */
+    .countdown-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 1.6rem 1.5rem;
+      max-width: 580px;
+      margin: 0 auto 2.2rem;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 1rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .time-unit {
+      background: rgba(11, 28, 20, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 0.85rem 0.5rem;
+    }
+
+    .time-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .time-text {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cream-muted);
+      margin-top: 0.35rem;
+      display: block;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+      color: var(--cream);
+      text-decoration: none;
+      padding: 0.85rem 1.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(110, 29, 47, 0.6);
+    }
+
+    /* 3. Interactive Scripture Tabs */
+    .scripture-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .tab-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      background: rgba(11, 28, 20, 0.7);
+      color: var(--cream-muted);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 0.55rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--bg-deep);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .scripture-card {
+      background: linear-gradient(180deg, rgba(251, 246, 236, 0.97), rgba(242, 233, 214, 0.97));
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+      text-align: center;
+      border: 2px solid var(--gold);
+      transition: opacity 0.25s ease;
+    }
+
+    .scripture-theme {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      color: var(--burgundy);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .scripture-ref {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--burgundy-deep);
+      margin-bottom: 1rem;
+    }
+
+    .scripture-summary {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      color: #3a261c;
+    }
+
+    .scripture-reflection {
+      font-size: 0.95rem;
+      max-width: 640px;
+      margin: 0 auto 1.1rem;
+      color: #4b362b;
+    }
+
+    .scripture-prayer {
+      display: inline-block;
+      font-size: 0.86rem;
+      background: rgba(110, 29, 47, 0.08);
+      border-left: 3px solid var(--burgundy);
+      padding: 0.6rem 1rem;
+      border-radius: 0 8px 8px 0;
+      color: var(--burgundy-deep);
+    }
+
+    /* 4. Polaroid Scrapbook Timeline */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .polaroid {
+      background: #fdfaf3;
+      color: var(--ink);
+      padding: 0.9rem 0.9rem 1.35rem;
+      border-radius: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:nth-child(odd) {
+      transform: rotate(-2deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(2deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px);
+      z-index: 5;
+    }
+
+    .tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 82px;
+      height: 24px;
+      background: rgba(238, 220, 175, 0.72);
+      border: 1px solid rgba(190, 165, 110, 0.4);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .photo-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4;
+      background: linear-gradient(135deg, #213d2e, #12241b);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      color: var(--cream-muted);
+      padding: 1rem;
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-slot.has-image img {
+      display: block;
+    }
+
+    .photo-slot.has-image .photo-placeholder {
+      display: none;
+    }
+
+    .photo-placeholder span {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .photo-placeholder small {
+      font-size: 0.76rem;
+      opacity: 0.85;
+    }
+
+    .polaroid-date {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--burgundy);
+      margin-top: 0.85rem;
+      font-weight: 600;
+    }
+
+    .polaroid-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0.15rem 0 0.35rem;
+    }
+
+    .polaroid-caption {
+      font-size: 0.85rem;
+      color: #4f3b30;
+      line-height: 1.5;
+    }
+
+    /* 5. Six Clickable Ornaments */
+    .ornaments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 1.75rem 1.25rem;
+      text-align: center;
+    }
+
+    .ornament-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 1.5rem 1rem 1.25rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .ornament-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .ornament-ball {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      margin: 0.6rem auto 0.9rem;
+      position: relative;
+      box-shadow: inset -10px -12px 22px rgba(0, 0, 0, 0.45),
+                  inset 8px 8px 16px rgba(255, 255, 255, 0.25),
+                  0 8px 18px rgba(0, 0, 0, 0.4);
+      transition: transform 0.35s ease;
+    }
+
+    .ornament-item:hover .ornament-ball {
+      transform: rotate(7deg) scale(1.05);
+    }
+
+    /* Ornament Cap & String */
+    .ornament-ball::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 11px;
+      background: linear-gradient(90deg, #b38728, #fbf5b7, #aa771c);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .ornament-ball::after {
+      content: '';
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 16px;
+      background: var(--gold);
+    }
+
+    .ball-crimson { background: radial-gradient(circle at 32% 30%, #c93b52, #5e1120); }
+    .ball-emerald { background: radial-gradient(circle at 32% 30%, #2f855a, #103824); }
+    .ball-pearl   { background: radial-gradient(circle at 32% 30%, #fffdf9, #cbbba0); }
+    .ball-sapphire{ background: radial-gradient(circle at 32% 30%, #3b6ea5, #142842); }
+    .ball-plum    { background: radial-gradient(circle at 32% 30%, #8c3b6c, #3d122c); }
+    .ball-gold    {
+      background: radial-gradient(circle at 32% 30%, #fff3b0, #d4af37 55%, #8a6611);
+      box-shadow: 0 0 24px rgba(243, 215, 136, 0.55),
+                  inset -8px -10px 18px rgba(102, 70, 5, 0.5);
+    }
+
+    .ornament-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .ornament-status {
+      font-size: 0.74rem;
+      color: var(--gold-bright);
+      opacity: 0.85;
+    }
+
+    /* Ornament Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 11, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #173325, #0e2118);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-warm);
+      animation: popModal 0.25s ease;
+    }
+
+    @keyframes popModal {
+      from { transform: scale(0.93); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.9rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--cream-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-card h3 {
+      font-size: 1.9rem;
+      margin-bottom: 0.9rem;
+      color: var(--cream);
+    }
+
+    .modal-card p {
+      color: var(--cream-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .golden-voucher {
+      display: none;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(243, 215, 136, 0.08));
+      border: 1px dashed var(--gold-bright);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    .golden-voucher.show {
+      display: block;
+    }
+
+    /* 6. Wax-Sealed Christmas Letter */
+    .envelope-stage {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .envelope-closed {
+      background: linear-gradient(145deg, #f3e7ce, #e2d0ae);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 3.2rem 2rem;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-warm);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-closed:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-to {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.4rem;
+      color: var(--burgundy-deep);
+    }
+
+    .wax-seal {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a5243d, #590d1c);
+      border: 3px solid #c99e32;
+      color: var(--gold-bright);
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      box-shadow: 0 6px 18px rgba(89, 13, 28, 0.55);
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-closed:hover .wax-seal {
+      transform: scale(1.07);
+    }
+
+    .seal-hint {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #5c4435;
+    }
+
+    .letter-sheet {
+      display: none;
+      background: linear-gradient(180deg, #fcf8f0, #f3ead8);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 2.8rem 2.2rem;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-warm);
+      text-align: left;
+      animation: popModal 0.35s ease;
+    }
+
+    .letter-sheet.open {
+      display: block;
+    }
+
+    .letter-date {
+      font-size: 0.82rem;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.75rem;
+    }
+
+    .letter-salutation {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--burgundy-deep);
+      margin-bottom: 1rem;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.05rem;
+      font-size: 0.98rem;
+      color: #35241b;
+    }
+
+    .letter-signoff {
+      margin-top: 1.6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--burgundy-deep);
+    }
+
+    .reseal-btn {
+      margin-top: 1.6rem;
+      background: transparent;
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .reseal-btn:hover {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem 4rem;
+      border-top: 1px solid var(--border-gold);
+      color: var(--cream-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .scripture-card,
+      .letter-sheet {
+        padding: 1.75rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Snowfall -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-wrap">
+    <!-- 1. TOP NAVIGATION & MUSIC BOX -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">✦ Our Christmas Story</a>
+        <nav class="nav-links">
+          <a href="#faith">Christ Our Center</a>
+          <a href="#scrapbook">Our Scrapbook</a>
+          <a href="#ornaments">6 Ornaments</a>
+          <a href="#letter">Love Letter</a>
+        </nav>
+        <button id="music-toggle" class="music-btn" type="button">
+          <span id="music-icon">♪</span>
+          <span id="music-label">Play Music Box</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION & CHRISTMAS COUNTDOWN -->
+    <section id="top" class="hero">
+      <!-- Star of Bethlehem SVG -->
+      <svg class="star-emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 4L56.5 41.5L94 50L56.5 58.5L50 96L43.5 58.5L6 50L43.5 41.5L50 4Z" fill="#F3D788"/>
+        <path d="M22 22L45 45M78 22L55 45M22 78L45 55M78 78L55 55" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="6" fill="#FFFDF7"/>
+      </svg>
+
+      <span class="script-accent hero-script">Glory to the Newborn King</span>
+      <h1>Merry Christmas, [Her Name]</h1>
+      <p class="hero-lead">
+        A cozy Christmas corner celebrating the birth of Jesus and the blessing of walking through life hand-in-hand with you.
+      </p>
+
+      <!-- Live Christmas Countdown -->
+      <div id="countdown-box" class="countdown-wrap">
+        <div id="countdown-title" class="countdown-label">Counting Down to Christmas Morning</div>
+        <div class="countdown-grid">
+          <div class="time-unit">
+            <span id="cd-days" class="time-num">00</span>
+            <span class="time-text">Days</span>
+          </div>
+          <div class="time-unit">
+            <span id="cd-hours" class="time-num">00</span>
+            <span class="time-text">Hours</span>
+          </div>
+          <div class="time-unit">
+            <span id="cd-mins" class="time-num">00</span>
+            <span class="time-text">Minutes</span>
+          </div>
+          <div class="time-unit">
+            <span id="cd-secs" class="time-num">00</span>
+            <span class="time-text">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#faith" class="hero-cta">Unwrap Your Christmas Page ↓</a>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 3. INTERACTIVE SCRIPTURE CARDS -->
+    <section id="faith" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Faith & Love</span>
+        <h2>Christ at the Center of Us</h2>
+        <p>Click each passage below for a Christmas reflection on our Savior and the grace He pours into our relationship.</p>
+      </div>
+
+      <div class="scripture-box">
+        <div class="tab-row" role="tablist">
+          <button class="tab-btn active" type="button" data-index="0">Luke 2:10–11</button>
+          <button class="tab-btn" type="button" data-index="1">Isaiah 9:6</button>
+          <button class="tab-btn" type="button" data-index="2">1 John 4:19</button>
+          <button class="tab-btn" type="button" data-index="3">Ecclesiastes 4:9–12</button>
+        </div>
+
+        <div id="scripture-display" class="scripture-card">
+          <div id="sc-theme" class="scripture-theme">Good News of Great Joy</div>
+          <h3 id="sc-ref" class="scripture-ref">Luke 2:10–11</h3>
+          <p id="sc-summary" class="scripture-summary">
+            On that quiet night in Bethlehem, heaven announced joyful news meant for every heart: a Savior, Christ the Lord, stepped into our world to bring redemption and hope.
+          </p>
+          <p id="sc-reflection" class="scripture-reflection">
+            Celebrating Christmas with you makes that joy feel personal and tangible. Thank you for pointing my heart back to Jesus in the everyday moments we share.
+          </p>
+          <div id="sc-prayer" class="scripture-prayer">
+            Prayer for Us: Lord Jesus, keep our hearts anchored in the wonder of Your birth this Christmas and throughout every season ahead.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 4. POLAROID SCRAPBOOK TIMELINE -->
+    <section id="scrapbook" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Our Seasons Together</span>
+        <h2>A Scrapbook of Answered Prayers</h2>
+        <p>Click any Polaroid frame to preview a photo right in your browser, or swap in permanent image links inside the HTML later.</p>
+      </div>
+
+      <div class="polaroid-grid">
+        <!-- Polaroid 1 -->
+        <article class="polaroid">
+          <div class="tape"></div>
+          <label class="photo-slot">
+            <!-- To set a permanent GitHub image later, add src="assets/photo1.jpg" and add class "has-image" to .photo-slot -->
+            <img alt="Memory 1" />
+            <div class="photo-placeholder">
+              <span>📷</span>
+              <small>Click to preview Photo #1</small>
+            </div>
+            <input type="file" accept="image/*" hidden onchange="previewPolaroid(this)" />
+          </label>
+          <div class="polaroid-date">[Season / Date 1]</div>
+          <h3 class="polaroid-title">Where Our Story Began</h3>
+          <p class="polaroid-caption">[Placeholder: Write a short memory about when you first met or started dating.]</p>
+        </article>
+
+        <!-- Polaroid 2 -->
+        <article class="polaroid">
+          <div class="tape"></div>
+          <label class="photo-slot">
+            <img alt="Memory 2" />
+            <div class="photo-placeholder">
+              <span>⛪</span>
+              <small>Click to preview Photo #2</small>
+            </div>
+            <input type="file" accept="image/*" hidden onchange="previewPolaroid(this)" />
+          </label>
+          <div class="polaroid-date">[Season / Date 2]</div>
+          <h3 class="polaroid-title">Growing in Faith Together</h3>
+          <p class="polaroid-caption">[Placeholder: Share a favorite Sunday, worship night, or prayer God answered for you both.]</p>
+        </article>
+
+        <!-- Polaroid 3 -->
+        <article class="polaroid">
+          <div class="tape"></div>
+          <label class="photo-slot">
+            <img alt="Memory 3" />
+            <div class="photo-placeholder">
+              <span>☕</span>
+              <small>Click to preview Photo #3</small>
+            </div>
+            <input type="file" accept="image/*" hidden onchange="previewPolaroid(this)" />
+          </label>
+          <div class="polaroid-date">[Season / Date 3]</div>
+          <h3 class="polaroid-title">Favorite Little Moments</h3>
+          <p class="polaroid-caption">[Placeholder: Mention an inside joke, coffee date, or simple moment with her you treasure.]</p>
+        </article>
+
+        <!-- Polaroid 4 -->
+        <article class="polaroid">
+          <div class="tape"></div>
+          <label class="photo-slot">
+            <img alt="Memory 4" />
+            <div class="photo-placeholder">
+              <span>🎄</span>
+              <small>Click to preview Photo #4</small>
+            </div>
+            <input type="file" accept="image/*" hidden onchange="previewPolaroid(this)" />
+          </label>
+          <div class="polaroid-date">Christmas Season</div>
+          <h3 class="polaroid-title">Celebrating With You</h3>
+          <p class="polaroid-caption">[Placeholder: Add what you are looking forward to sharing together in the coming year.]</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 5. SIX CLICKABLE KEEPSAKE ORNAMENTS -->
+    <section id="ornaments" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">Interactive Keepsakes</span>
+        <h2>Six Christmas Ornaments for You</h2>
+        <p>Tap each ornament to unwrap a note of gratitude, a prayer, and one special Golden Ornament surprise.</p>
+      </div>
+
+      <div class="ornaments-grid">
+        <div class="ornament-item" onclick="openOrnament(0)">
+          <div class="ornament-ball ball-crimson"></div>
+          <div class="ornament-label">Your Kind Heart</div>
+          <div class="ornament-status" id="status-0">Tap to open</div>
+        </div>
+
+        <div class="ornament-item" onclick="openOrnament(1)">
+          <div class="ornament-ball ball-emerald"></div>
+          <div class="ornament-label">Your Faith</div>
+          <div class="ornament-status" id="status-1">Tap to open</div>
+        </div>
+
+        <div class="ornament-item" onclick="openOrnament(2)">
+          <div class="ornament-ball ball-pearl"></div>
+          <div class="ornament-label">Your Laughter</div>
+          <div class="ornament-status" id="status-2">Tap to open</div>
+        </div>
+
+        <div class="ornament-item" onclick="openOrnament(3)">
+          <div class="ornament-ball ball-sapphire"></div>
+          <div class="ornament-label">My Prayer for You</div>
+          <div class="ornament-status" id="status-3">Tap to open</div>
+        </div>
+
+        <div class="ornament-item" onclick="openOrnament(4)">
+          <div class="ornament-ball ball-plum"></div>
+          <div class="ornament-label">Our Future</div>
+          <div class="ornament-status" id="status-4">Tap to open</div>
+        </div>
+
+        <div class="ornament-item" onclick="openOrnament(5)">
+          <div class="ornament-ball ball-gold"></div>
+          <div class="ornament-label">Golden Surprise</div>
+          <div class="ornament-status" id="status-5">✦ Special Gift</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 6. WAX-SEALED CHRISTMAS LOVE LETTER -->
+    <section id="letter" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">From My Heart</span>
+        <h2>A Christmas Letter for [Her Name]</h2>
+        <p>Click the crimson wax seal below to open your Christmas letter.</p>
+      </div>
+
+      <div class="envelope-stage">
+        <!-- Closed Envelope -->
+        <div id="envelope-closed" class="envelope-closed" onclick="openLetter()">
+          <div class="envelope-to">For [Her Name] — Christmas</div>
+          <div class="wax-seal">♥</div>
+          <div class="seal-hint">Click Wax Seal to Unfold</div>
+        </div>
+
+        <!-- Unfolded Letter -->
+        <div id="letter-sheet" class="letter-sheet">
+          <div class="letter-date">Christmas Season</div>
+          <div class="letter-salutation">My Dearest [Her Name],</div>
+          <div class="letter-body">
+            <p>
+              As Christmas arrives and we pause to celebrate our Savior entering the world, one of the greatest blessings on my heart this year is thanking God for bringing you into my life.
+            </p>
+            <p>
+              [Placeholder Paragraph: Share 2–3 personal sentences about what makes her so special to you, a favorite memory from this past year, and how she reflects Christ's warmth and grace.]
+            </p>
+            <p>
+              My prayer for us this Christmas is that our love keeps growing deeper in patience, joy, and devotion to Jesus—today and in every season He writes for us ahead.
+            </p>
+          </div>
+          <div class="letter-signoff">
+            With all my love & Christmas blessings,<br />
+            <strong>[Your Name]</strong>
+          </div>
+          <button type="button" class="reseal-btn" onclick="closeLetter()">Fold & Reseal Letter</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with love & gratitude to Jesus ✦ Merry Christmas, [Her Name]</p>
+    </footer>
+  </div>
+
+  <!-- Ornament Modal -->
+  <div id="ornament-modal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Close" onclick="closeModal()">×</button>
+      <span id="modal-badge" class="modal-badge">Keepsake Ornament</span>
+      <h3 id="modal-title">Title</h3>
+      <p id="modal-message">Message</p>
+      <div id="modal-voucher" class="golden-voucher">
+        🎁 <strong>Christmas Surprise Voucher:</strong><br />
+        [Placeholder: Redeemable for a cozy Christmas dinner date / special gift of your choice!]
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       1. GENTLE SNOWFALL CANVAS
+       ========================================= */
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      resizeSnow();
+      flakes = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 0.65 + 0.25,
+        drift: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.55 + 0.2
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.drift;
+
+        if (f.y > canvas.height) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', resizeSnow);
+    initSnow();
+    drawSnow();
+
+    /* =========================================
+       2. LIVE CHRISTMAS COUNTDOWN
+       ========================================= */
+    function updateCountdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let christmas = new Date(year, 11, 25, 0, 0, 0);
+
+      // If today is Dec 25, celebrate! If past Dec 25, count to next year.
+      if (now.getMonth() === 11 && now.getDate() === 25) {
+        document.getElementById('countdown-title').textContent = 'Merry Christmas! Rejoice in Our Savior!';
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+      if (now > christmas) {
+        christmas = new Date(year + 1, 11, 25, 0, 0, 0);
+      }
+
+      const diff = christmas - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =========================================
+       3. SYNTHESIZED MUSIC BOX (WEB AUDIO API)
+       ========================================= */
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    // Gentle public-domain 3/4 chime melody frequencies (Hz) & beat lengths
+    const musicBoxNotes = [
+      [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 2.5],
+      [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 2.5],
+      [587.33, 2.0], [587.33, 1.0], [493.88, 2.5],
+      [523.25, 2.0], [523.25, 1.0], [392.00, 2.5],
+      [440.00, 2.0], [440.00, 1.0], [523.25, 1.5], [493.88, 0.5], [440.00, 1.0],
+      [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 2.5]
+    ];
+
+    function playChimeNote(freq, durationSec) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const overGain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = 'triangle';
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec * 1.15);
+
+      overGain.gain.setValueAtTime(0.03, now);
+      overGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.35);
+
+      osc.connect(gain);
+      overtone.connect(overGain);
+      gain.connect(audioCtx.destination);
+      overGain.connect(audioCtx.destination);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + durationSec * 1.2);
+      overtone.stop(now + 0.4);
+    }
+
+    function scheduleNextNote() {
+      if (!isPlaying) return;
+      const [freq, beats] = musicBoxNotes[noteIndex];
+      const stepSeconds = beats * 0.52;
+      playChimeNote(freq, stepSeconds);
+
+      noteIndex = (noteIndex + 1) % musicBoxNotes.length;
+      melodyTimer = setTimeout(scheduleNextNote, stepSeconds * 1000);
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', function () {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      isPlaying = !isPlaying;
+      this.classList.toggle('playing', isPlaying);
+      document.getElementById('music-label').textContent = isPlaying ? 'Pause Music Box' : 'Play Music Box';
+
+      if (isPlaying) {
+        scheduleNextNote();
+      } else {
+        clearTimeout(melodyTimer);
+      }
+    });
+
+    /* =========================================
+       4. INTERACTIVE SCRIPTURE TABS
+       ========================================= */
+    const scriptures = [
+      {
+        theme: 'Good News of Great Joy',
+        ref: 'Luke 2:10–11',
+        summary: 'On that quiet night in Bethlehem, heaven announced joyful news meant for every heart: a Savior, Christ the Lord, stepped into our world to bring redemption and hope.',
+        reflection: 'Celebrating Christmas with you makes that joy feel personal and tangible. Thank you for pointing my heart back to Jesus in the everyday moments we share.',
+        prayer: 'Prayer for Us: Lord Jesus, keep our hearts anchored in the wonder of Your birth this Christmas and throughout every season ahead.'
+      },
+      {
+        theme: 'Our Promised Peace',
+        ref: 'Isaiah 9:6',
+        summary: 'Long before the manger, Isaiah foretold the promised Child who would reign with wisdom, strength, everlasting care, and unshakable peace.',
+        reflection: 'Whenever life gets busy, being with you and praying together reminds me of the steady peace Christ gives to those who trust Him.',
+        prayer: 'Prayer for Us: Prince of Peace, guard our relationship with gentleness, wisdom, and calm trust in Your plans.'
+      },
+      {
+        theme: 'Grace That Teaches Us to Love',
+        ref: '1 John 4:19',
+        summary: 'Scripture reminds us that true, selfless love does not start with us—we are able to love, forgive, and cherish each other because God loved us first through His Son.',
+        reflection: 'You show me Christlike kindness in the way you listen, care, and encourage me. Loving you feels like an overflow of His grace.',
+        prayer: 'Prayer for Us: Father, help us love one another with patience, humility, and the same grace You pour out on us daily.'
+      },
+      {
+        theme: 'Woven Together With Christ',
+        ref: 'Ecclesiastes 4:9–12',
+        summary: 'Biblical wisdom celebrates the strength of walking side by side—lifting one another up in hard moments and keeping the Lord woven right at the center of our bond.',
+        reflection: 'Walking beside you is one of my favorite gifts. With Jesus guiding us both, I am grateful for every step we take together.',
+        prayer: 'Prayer for Us: Lord, remain the strong center of our relationship so we encourage and strengthen each other in faith.'
+      }
+    ];
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const item = scriptures[Number(btn.dataset.index)];
+        const card = document.getElementById('scripture-display');
+        card.style.opacity = '0.35';
+
+        setTimeout(() => {
+          document.getElementById('sc-theme').textContent = item.theme;
+          document.getElementById('sc-ref').textContent = item.ref;
+          document.getElementById('sc-summary').textContent = item.summary;
+          document.getElementById('sc-reflection').textContent = item.reflection;
+          document.getElementById('sc-prayer').textContent = item.prayer;
+          card.style.opacity = '1';
+        }, 160);
+      });
+    });
+
+    /* =========================================
+       5. POLAROID PHOTO PREVIEW UPLOADER
+       ========================================= */
+    function previewPolaroid(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const slot = input.closest('.photo-slot');
+      const img = slot.querySelector('img');
+      img.src = URL.createObjectURL(file);
+      slot.classList.add('has-image');
+    }
+
+    /* =========================================
+       6. SIX CLICKABLE ORNAMENTS MODAL
+       ========================================= */
+    const ornamentData = [
+      {
+        badge: 'Ornament 1 of 6',
+        title: 'Your Kind & Gentle Heart',
+        message: '[Placeholder: Tell her something specific you admire about the way she treats people and cares for you.]',
+        golden: false
+      },
+      {
+        badge: 'Ornament 2 of 6',
+        title: 'Your Love for Jesus',
+        message: '[Placeholder: Share how her faith inspires you and makes you thankful to walk alongside a godly woman.]',
+        golden: false
+      },
+      {
+        badge: 'Ornament 3 of 6',
+        title: 'The Joy & Laughter You Bring',
+        message: '[Placeholder: Mention how her smile or laughter brightens even your longest days.]',
+        golden: false
+      },
+      {
+        badge: 'Ornament 4 of 6',
+        title: 'My Christmas Prayer for You',
+        message: 'May the Lord bless your steps, fill your heart with deep peace this Christmas, and remind you every single day how deeply cherished you are.',
+        golden: false
+      },
+      {
+        badge: 'Ornament 5 of 6',
+        title: 'Seasons Still Ahead',
+        message: '[Placeholder: Share your excitement for more Christmases, church Sundays, adventures, and prayers together.]',
+        golden: false
+      },
+      {
+        badge: '✦ The Golden Ornament ✦',
+        title: 'Your Christmas Surprise!',
+        message: 'You found the Golden Ornament! Alongside this website, I planned something special just for us to celebrate Christmas together:',
+        golden: true
+      }
+    ];
+
+    function openOrnament(index) {
+      const data = ornamentData[index];
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-message').textContent = data.message;
+
+      const voucher = document.getElementById('modal-voucher');
+      voucher.classList.toggle('show', data.golden);
+
+      document.getElementById(`status-${index}`).textContent = '✓ Opened';
+      document.getElementById('ornament-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('ornament-modal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'ornament-modal') closeModal();
+    }
+
+    /* =========================================
+       7. WAX-SEALED CHRISTMAS LOVE LETTER
+       ========================================= */
+    function openLetter() {
+      document.getElementById('envelope-closed').style.display = 'none';
+      document.getElementById('letter-sheet').classList.add('open');
+    }
+
+    function closeLetter() {
+      document.getElementById('letter-sheet').classList.remove('open');
+      document.getElementById('envelope-closed').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
